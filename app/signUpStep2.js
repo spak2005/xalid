@@ -1,31 +1,60 @@
+// src/screens/SignUpStep2.js
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
+import axios from 'axios';
 
 const SignUpStep2 = ({ route, navigation }) => {
   const [schoolId, setSchoolId] = useState('');
   const [classification, setClassification] = useState('');
-  
-  // Get the data passed from Step 1
-  // const { userInfo } = route.params;
+  const [role, setRole] = useState('student'); // Default role to 'student'
+  const [loading, setLoading] = useState(false);
 
-  const handleSignUp = () => {
+  // Get the data passed from Step 1
+  const { userInfo } = route.params;
+
+  const handleSignUp = async () => {
     if (!schoolId || !classification) {
       Alert.alert('Error', 'Please fill out all fields.');
       return;
     }
-
-    // Combine the data from both steps
+  
     const finalUserInfo = {
-      ...userInfo,
+      name: `${userInfo.firstName} ${userInfo.lastName}`,
+      email: userInfo.email,
+      password: userInfo.password,
+      role, // student or admin
       schoolId,
       classification,
     };
-
-    // Here you would handle the sign-up logic (e.g., API call)
-    Alert.alert('Sign Up Success', `Welcome ${finalUserInfo.firstName} ${finalUserInfo.lastName}`);
-    // You can navigate to the main app or another screen after successful sign up
+  
+    setLoading(true);
+  
+    try {
+      const response = await axios.post(
+        'https://xalid-e35c939cdbe5.herokuapp.com/api/auth/register',
+        finalUserInfo, 
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+  
+      if (response.status === 201) {
+        Alert.alert('Success', 'Registration successful! You can now log in.');
+        navigation.navigate('LoginScreen');
+      } else {
+        Alert.alert('Error', 'Something went wrong. Please try again.');
+      }
+    } catch (error) {
+      console.error('Registration Error:', error);
+      Alert.alert('Registration Failed', error.response?.data?.error || 'An unexpected error occurred.');
+    } finally {
+      setLoading(false);
+    }
   };
+  
 
   return (
     <View style={styles.container}>
@@ -54,12 +83,44 @@ const SignUpStep2 = ({ route, navigation }) => {
         style={pickerSelectStyles}
       />
 
-      <TouchableOpacity style={styles.button} onPress={()=>{navigation.navigate("Camera")}}>
+      <RNPickerSelect
+        onValueChange={setRole}
+        items={[
+          { label: 'Student', value: 'student' },
+          { label: 'Admin', value: 'admin' },
+        ]}
+        placeholder={{ label: 'Select your role', value: 'student' }}
+        value={role}
+        style={pickerSelectStyles}
+      />
+
+      <TouchableOpacity style={styles.button} onPress={handleSignUp} disabled={loading}>
         <Text style={styles.buttonText}>Sign Up</Text>
       </TouchableOpacity>
     </View>
   );
 };
+
+const pickerSelectStyles = StyleSheet.create({
+  inputIOS: {
+    height: 50,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    marginBottom: 12,
+    backgroundColor: '#fff',
+  },
+  inputAndroid: {
+    height: 50,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    marginBottom: 12,
+    backgroundColor: '#fff',
+  },
+});
 
 const styles = StyleSheet.create({
   container: {
@@ -87,33 +148,12 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 8,
     marginTop: 10,
+    alignItems: 'center',
   },
   buttonText: {
-    textAlign: 'center',
     color: '#fff',
     fontWeight: 'bold',
     fontSize: 18,
-  },
-});
-
-const pickerSelectStyles = StyleSheet.create({
-  inputIOS: {
-    height: 50,
-    borderColor: '#ccc',
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    marginBottom: 12,
-    backgroundColor: '#fff',
-  },
-  inputAndroid: {
-    height: 50,
-    borderColor: '#ccc',
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    marginBottom: 12,
-    backgroundColor: '#fff',
   },
 });
 

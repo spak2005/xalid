@@ -1,9 +1,9 @@
+
 import React from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 
-// Validation schema for step 1
 const SignUpStep1Schema = Yup.object().shape({
   firstName: Yup.string().min(2, 'Too Short!').required('First Name is required'),
   lastName: Yup.string().min(2, 'Too Short!').required('Last Name is required'),
@@ -14,7 +14,6 @@ const SignUpStep1Schema = Yup.object().shape({
 const SignUpStep1 = ({ navigation }) => {
 
   const handleNext = (values) => {
-    // Navigate to Step 2 and pass the values from Step 1
     navigation.navigate('SignUpStep2', { userInfo: values });
   };
 
