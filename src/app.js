@@ -11,6 +11,10 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
+app.get("/", (req, res) => {
+    res.status(200).send("Server is running!");
+  });
+
 const authRoutes = require('./routes/authRoutes');
 app.use('/api/auth', authRoutes);
 
