@@ -3,9 +3,16 @@ const app = require('./app');
 const port = process.env.PORT || 3000;
 
 
-app.get("/", (req, res) => {
-  res.status(200).send("Server is running!");
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err);
+  process.exit(1); // Exit to avoid undefined state
 });
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+  process.exit(1);
+});
+
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
