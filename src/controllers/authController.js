@@ -1,7 +1,10 @@
 // src/controllers/authController.js
 const supabase = require('../supabaseClient');
-const bcrypt = require('bcryptjs'); // Changed to bcryptjs for compatibility
+const bcrypt = require('bcryptjs'); // Using bcryptjs for compatibility
 const jwt = require('jsonwebtoken');
+
+// Allowed roles: 'student' and 'admin'
+const allowedRoles = ['student', 'admin'];
 
 // Register Controller
 exports.register = async (req, res) => {
@@ -11,6 +14,11 @@ exports.register = async (req, res) => {
     // Validate required fields
     if (!name || !email || !password || !role || !schoolId || !classification) {
       return res.status(400).json({ error: 'All fields are required' });
+    }
+
+    // Validate role
+    if (!allowedRoles.includes(role)) {
+      return res.status(400).json({ error: 'Invalid role provided. Must be "student" or "admin".' });
     }
 
     // Check if user already exists
