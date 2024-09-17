@@ -1,38 +1,97 @@
-// Import required libraries
-import React from 'react';
-import { View, Text, TextInput, Button, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { 
+  View, 
+  Text, 
+  TextInput, 
+  TouchableOpacity, 
+  Alert, 
+  StyleSheet, 
+  ActivityIndicator 
+} from 'react-native';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
+import axios from 'axios';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import jwtDecode from 'jwt-decode';
 
-// Validation schema using Yup
 const LoginSchema = Yup.object().shape({
-  email: Yup.string()
-    .email('Invalid email')
-    .required('Email is required'),
-  password: Yup.string()
-    .min(6, 'Password must be at least 6 characters')
-    .required('Password is required'),
+  email: Yup.string().email('Invalid email').required('Email is required'),
+  password: Yup.string().min(6, 'Password is too short').required('Password is required'),
 });
 
-const LoginScreen = ({navigation}) => {
+const LoginScreen = ({ navigation }) => {
+  const [loading, setLoading] = useState(false); // Manage loading state
 
-  // Function to handle form submission
-  const handleLogin = (values) => {
-    // Placeholder logic for actual login action
-    Alert.alert('Login Success', `Welcome, ${values.email}`);
-    // You can also add navigation or API call here
+  // Function to verify token
+  const verifyToken = async () => {
+    try {
+      const token = await AsyncStorage.getItem('@jwt_token');
+      if (token !== null) {
+        const decoded = jwtDecode(token);
+        const currentTime = Date.now() / 1000; // in seconds
+        if (decoded.exp > currentTime) {
+          // Token is valid, navigate to HomeScreen
+          navigation.navigate('HomeScreen');
+        } else {
+          // Token expired, remove it
+          await AsyncStorage.removeItem('@jwt_token');
+          console.log('Token expired');
+        }
+      }
+    } catch (e) {
+      console.error('Failed to verify the token', e);
+    }
+  };
+
+  useEffect(() => {
+    verifyToken();
+  }, []);
+
+  const handleLogin = async (values) => {
+    setLoading(true); // Start loading indicator
+    try {
+      const response = await axios.post(
+        'https://xalid-e35c939cdbe5.herokuapp.com/api/auth/login', 
+        values, 
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+
+      if (response.status === 200) {
+        const { token } = response.data;
+        // Store token securely
+        await AsyncStorage.setItem('@jwt_token', token);
+        Alert.alert('Success', 'Logged in successfully!');
+        // Navigate to main app or dashboard
+        navigation.navigate('HomeScreen');
+      } else {
+        Alert.alert('Error', 'Something went wrong. Please try again.');
+      }
+    } catch (error) {
+      console.error('Login Error:', error);
+      if (error.response && error.response.data && error.response.data.error) {
+        Alert.alert('Login Failed', error.response.data.error);
+      } else {
+        Alert.alert('Login Failed', 'An unexpected error occurred.');
+      }
+    } finally {
+      setLoading(false); // Stop loading indicator
+    }
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Welcome to Xalid</Text>
+      <Text style={styles.title}>Xalid Login</Text>
       <Formik
         initialValues={{ email: '', password: '' }}
         validationSchema={LoginSchema}
-        onSubmit={(values) => handleLogin(values)}
+        onSubmit={handleLogin}
       >
         {({ handleChange, handleBlur, handleSubmit, values, errors, touched }) => (
-          <View style={{gap:10}}>
+          <View style={styles.formContainer}>
             <TextInput
               style={styles.input}
               placeholder="Email"
@@ -51,25 +110,34 @@ const LoginScreen = ({navigation}) => {
               style={styles.input}
               placeholder="Password"
               placeholderTextColor="#999"
+              secureTextEntry
               onChangeText={handleChange('password')}
               onBlur={handleBlur('password')}
               value={values.password}
-              secureTextEntry
             />
             {errors.password && touched.password ? (
               <Text style={styles.errorText}>{errors.password}</Text>
             ) : null}
 
-            <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-              <Text style={styles.buttonText}>Login</Text>
+            <TouchableOpacity 
+              style={styles.button} 
+              onPress={handleSubmit}
+              disabled={loading} // Disable button while loading
+            >
+              {loading ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.buttonText}>Login</Text>
+              )}
             </TouchableOpacity>
 
-            <View style={{alignItems:'center', marginTop:10, flexDirection:"row", justifyContent:'space-between'}}>
+            <View style={styles.footer}>
               <Text>Don't have an account?</Text>
               <TouchableOpacity onPress={() => navigation.navigate('SignUpStep1')}>
-                <Text style={{ color:'red', fontWeight:'bold', fontSize:17}} >Sign up</Text>
+                <Text style={styles.signUpText}>Sign Up</Text>
               </TouchableOpacity>
             </View>
+
           </View>
         )}
       </Formik>
@@ -77,6 +145,7 @@ const LoginScreen = ({navigation}) => {
   );
 };
 
+// Updated styles for better layout
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -84,12 +153,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     backgroundColor: '#fff',
   },
+  formContainer: {
+    gap: 10,
+  },
   title: {
-    fontSize: 30,
+    fontSize: 24,
     fontWeight: 'bold',
     textAlign: 'center',
-    marginBottom: 40,
-    color: '#333',
+    marginBottom: 20,
   },
   input: {
     height: 50,
@@ -98,16 +169,18 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 10,
     marginBottom: 12,
-    backgroundColor: '#fff',
+    color: '#000', // Ensure text is visible
   },
   button: {
     backgroundColor: '#202E4A',
     paddingVertical: 12,
     borderRadius: 8,
     marginTop: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 50, // Ensure consistent button height
   },
   buttonText: {
-    textAlign: 'center',
     color: '#fff',
     fontWeight: 'bold',
     fontSize: 18,
@@ -116,6 +189,17 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: 'red',
     marginBottom: 10,
+  },
+  footer: {
+    alignItems: 'center',
+    marginTop: 10,
+    flexDirection: "row",
+    justifyContent: 'space-between',
+  },
+  signUpText: {
+    color: 'red',
+    fontWeight: 'bold',
+    fontSize: 17,
   },
 });
 
