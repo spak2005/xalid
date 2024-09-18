@@ -31,7 +31,7 @@ const LoginScreen = ({ navigation }) => {
         const currentTime = Date.now() / 1000; // in seconds
         if (decoded.exp > currentTime) {
           // Token is valid, navigate to HomeScreen
-          navigation.navigate('HomeScreen');
+          navigation.navigate('CameraScreen');
         } else {
           // Token expired, remove it
           await AsyncStorage.removeItem('@jwt_token');
@@ -66,7 +66,7 @@ const LoginScreen = ({ navigation }) => {
         await AsyncStorage.setItem('@jwt_token', token);
         Alert.alert('Success', 'Logged in successfully!');
         // Navigate to main app or dashboard
-        navigation.navigate('HomeScreen');
+        navigation.navigate('CameraScreen');
       } else {
         Alert.alert('Error', 'Something went wrong. Please try again.');
       }
