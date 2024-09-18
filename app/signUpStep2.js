@@ -89,7 +89,7 @@ const SignUpStep2 = ({ route, navigation }) => {
           { label: 'Student', value: 'student' },
           { label: 'Admin', value: 'admin' },
         ]}
-        placeholder={{ label: 'Select your role', value: 'student' }}
+        placeholder={{ label: 'Select your role', value: null }}
         value={role}
         style={pickerSelectStyles}
       />
