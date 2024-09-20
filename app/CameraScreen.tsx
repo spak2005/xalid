@@ -33,9 +33,9 @@ export default function CameraScreen() {
   return (
     <SafeAreaView style={styles.container}>
       {/* Custom Header */}
-      <View style={styles.header}>
+      {/* <View style={styles.header}>
         <Text style={styles.headerText}>SCAN CODE</Text>
-      </View>
+      </View> */}
 
       {/* Camera View */}
       <CameraView

@@ -84,7 +84,7 @@ const LoginScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Xalid Login</Text>
+      <Text style={styles.title}>Xalid</Text>
       <Formik
         initialValues={{ email: '', password: '' }}
         validationSchema={LoginSchema}
