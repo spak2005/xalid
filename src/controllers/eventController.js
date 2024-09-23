@@ -45,3 +45,56 @@ exports.getEventById = async (req, res) => {
 
   res.json(events[0]);
 };
+
+exports.updateEvent = async (req, res) => {
+  const eventId = req.params.eventId;
+  const { name, description, event_datetime, duration, location } = req.body;
+
+  // Check if user is admin
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Access denied' });
+  }
+
+  // Update event
+  const { data, error } = await supabase
+    .from('events')
+    .update({ name, description, event_datetime, duration, location })
+    .eq('id', eventId);
+
+  if (error) {
+    return res.status(400).json({ error: error.message });
+  }
+
+  if (data.length === 0) {
+    return res.status(404).json({ error: 'Event not found' });
+  }
+
+  res.status(200).json({ message: 'Event updated successfully', event: data[0] });
+};
+
+
+exports.deleteEvent = async (req, res) => {
+  const eventId = req.params.eventId;
+
+  // Check if user is admin
+  if (req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Access denied' });
+  }
+
+  // Delete event
+  const { data, error } = await supabase
+    .from('events')
+    .delete()
+    .eq('id', eventId);
+
+  if (error) {
+    return res.status(400).json({ error: error.message });
+  }
+
+  if (data.length === 0) {
+    return res.status(404).json({ error: 'Event not found or already deleted' });
+  }
+
+  res.status(200).json({ message: 'Event deleted successfully' });
+};
+
