@@ -2,7 +2,7 @@
 const supabase = require('../supabaseClient');
 
 exports.createEvent = async (req, res) => {
-  const { name, description, event_datetime, location } = req.body;
+  const { name, description, event_datetime, duration, location } = req.body;
 
   // Check if user is admin
   if (req.user.role !== 'admin') {
@@ -12,13 +12,13 @@ exports.createEvent = async (req, res) => {
   // Create event
   const { data, error } = await supabase
     .from('events')
-    .insert([{ name, description, event_datetime, location }]);
+    .insert([{ name, description, event_datetime, duration, location }]);
 
   if (error) {
     return res.status(400).json({ error: error.message });
   }
 
-  res.status(201).json({ message: 'Event created successfully' });
+  res.status(201).json({ message: 'Event created successfully', event: data[0] });
 };
 
 exports.getEvents = async (req, res) => {
