@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import { Camera, useCameraPermissions, CameraType, CameraView } from 'expo-camera';
 import { BarCodeScannerResult } from 'expo-barcode-scanner';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import axios, { AxiosError } from 'axios';
 
 
 export default function CameraScreen() {
@@ -30,6 +32,58 @@ export default function CameraScreen() {
     );
   }
 
+  const handleBarCodeScanned = async (data: BarCodeScannerResult) => {
+    if (!scanned) {
+      setScanned(true);
+      try {
+        // Parse the QR code data
+        const qrData = JSON.parse(data.data);
+        const { eventId, timestamp, token } = qrData;
+
+        // Get the student's token from AsyncStorage
+        const studentToken = await AsyncStorage.getItem('@jwt_token');
+
+        if (!studentToken) {
+          Alert.alert('Error', 'You must be logged in to check in');
+          return;
+        }
+
+        // Send POST request to record attendance
+        const response = await axios.post(
+          'https://xalid-e35c939cdbe5.herokuapp.com/api/attendance/checkin',
+          {
+            eventId,
+            timestamp,
+            token,
+          },
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${studentToken}`,
+            },
+          }
+        );
+
+        if (response.status === 200) {
+          Alert.alert('Success', 'Attendance recorded successfully');
+        } else {
+          Alert.alert('Error', response.data.error || 'Failed to record attendance');
+        }
+      } catch (error) {
+        console.error('Check-in Error:', error);
+
+        if (axios.isAxiosError(error)) {
+          if (error.response && error.response.data && error.response.data.error) {
+            Alert.alert('Error', error.response.data.error);
+          } else {
+            Alert.alert('Error', 'Failed to record attendance');
+          }
+        } else {
+          Alert.alert('Error', 'An unexpected error occurred.');
+        }
+      }
+    }
+  };
   return (
     <SafeAreaView style={styles.container}>
       {/* Custom Header */}
@@ -39,14 +93,7 @@ export default function CameraScreen() {
 
       {/* Camera View */}
       <CameraView
-        onBarcodeScanned={(data: BarCodeScannerResult) => {
-          if (!scanned) {
-            console.log(data.data);
-            setScanned(true);
-            Alert.alert('Scanned!', `Bar code with data ${data.data} has been scanned!`);
-            // Optionally, navigate or perform other actions here
-          }
-        }}
+        onBarcodeScanned={handleBarCodeScanned}
         style={styles.camera}
         //type={"back"}
       >
