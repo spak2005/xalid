@@ -9,16 +9,26 @@ exports.createEvent = async (req, res) => {
     return res.status(403).json({ error: 'Access denied' });
   }
 
-  // Create event
-  const { data, error } = await supabase
-    .from('events')
-    .insert([{ name, description, event_datetime, duration, location }]);
+  try {
+    // Create event
+    const { data, error } = await supabase
+      .from('events')
+      .insert([{ name, description, event_datetime, duration, location }]);
 
-  if (error) {
-    return res.status(400).json({ error: error.message });
+    if (error) {
+      console.error('Supabase fetch error:', error);
+      return res.status(400).json({ error: error.message });
+    }
+
+    if (!data || data.length === 0) {
+      return res.status(500).json({ error: 'Failed to create event' });
+    }
+
+    res.status(201).json({ message: 'Event created successfully', event: data[0] });
+  } catch (err) {
+    console.error('Server error:', err);
+    res.status(500).json({ error: 'Server error' });
   }
-
-  res.status(201).json({ message: 'Event created successfully', event: data[0] });
 };
 
 exports.getEvents = async (req, res) => {
