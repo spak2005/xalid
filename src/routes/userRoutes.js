@@ -1,8 +1,8 @@
 // userRoutes.js
 const express = require('express');
 const router = express.Router();
-const supabase = require('./supabaseClient');
-const authenticateToken = require('./authMiddleware');
+const supabase = require('../supabaseClient');
+const authenticateToken = require('../middlewares/authMiddleware');
 
 // GET /api/user/profile
 router.get('/profile', authenticateToken, async (req, res) => {
