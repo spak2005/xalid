@@ -6,6 +6,7 @@ const authenticateToken = require('../middlewares/authMiddleware');
 
 // Routes
 router.post('/', authenticateToken, eventController.createEvent);
+router.get('/user', authenticateToken, eventController.getEventsByUser);
 router.get('/', authenticateToken, eventController.getEvents);
 router.get('/:eventId', authenticateToken, eventController.getEventById);
 

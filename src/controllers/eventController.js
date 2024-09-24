@@ -13,7 +13,7 @@ exports.createEvent = async (req, res) => {
     // Create event
     const { data, error } = await supabase
       .from('events')
-      .insert([{ name, description, event_datetime, duration, location }])
+      .insert([{ name, description, event_datetime, duration, location, created_by: req.user.userId }])
       .select(); 
 
     if (error) {
@@ -26,6 +26,27 @@ exports.createEvent = async (req, res) => {
     }
 
     res.status(201).json({ message: 'Event created successfully', event: data[0] });
+  } catch (err) {
+    console.error('Server error:', err);
+    res.status(500).json({ error: 'Server error' });
+  }
+};
+
+exports.getEventsByUser = async (req, res) => {
+  const userId = req.user.id; 
+
+  try {
+    const { data, error } = await supabase
+      .from('events')
+      .select('*') 
+      .eq('created_by', userId); 
+
+    if (error) {
+      console.error('Supabase fetch error:', error);
+      return res.status(500).json({ error: 'Failed to fetch events' });
+    }
+
+    res.status(200).json({ events: data });
   } catch (err) {
     console.error('Server error:', err);
     res.status(500).json({ error: 'Server error' });
