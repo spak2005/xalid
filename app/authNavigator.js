@@ -13,7 +13,7 @@ export function AuthNavigator() {
   const Stack = createNativeStackNavigator();
 
   return (
-    <Stack.Navigator initialRouteName='AdminHome' screenOptions={{ headerShown: false }}>
+    <Stack.Navigator initialRouteName='LoginScreen' screenOptions={{ headerShown: false }}>
       <Stack.Screen name='LoginScreen' component={LoginScreen} />
       <Stack.Screen name='SignUpStep1' component={SignUpStep1} />
       <Stack.Screen name='SignUpStep2' component={SignUpStep2} />
