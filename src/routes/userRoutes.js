@@ -8,6 +8,13 @@ const authenticateToken = require('../middlewares/authMiddleware');
 router.get('/profile', authenticateToken, async (req, res) => {
   const userId = req.user.id;
 
+  console.log('Authenticated User ID:', userId); // Debugging line
+
+  if (!userId) {
+    console.error('User ID is undefined.');
+    return res.status(400).json({ error: 'User ID is missing from token.' });
+  }
+
   try {
     const { data, error } = await supabase
       .from('users') 
