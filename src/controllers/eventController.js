@@ -66,18 +66,30 @@ exports.getEvents = async (req, res) => {
 exports.getEventById = async (req, res) => {
   const eventId = req.params.eventId;
 
-  const { data: events, error } = await supabase
-    .from('events')
-    .select('*')
-    .eq('id', eventId);
+  console.log('Fetching event with ID:', eventId);
 
-  if (error || events.length === 0) {
-    return res.status(404).json({ error: 'Event not found' });
+  try {
+    const { data: event, error } = await supabase
+      .from('events')
+      .select('*')
+      .eq('id', eventId)
+      .single(); // Fetch a single record
+
+    if (error) {
+      console.error('Supabase fetch error:', error);
+      return res.status(500).json({ error: 'Failed to fetch event' });
+    }
+
+    if (!event) {
+      return res.status(404).json({ error: 'Event not found' });
+    }
+
+    res.status(200).json(event);
+  } catch (err) {
+    console.error('Server error:', err);
+    res.status(500).json({ error: 'Server error' });
   }
-
-  res.json(events[0]);
 };
-
 exports.updateEvent = async (req, res) => {
   const eventId = req.params.eventId;
   const { name, description, event_datetime, duration, location } = req.body;
