@@ -24,7 +24,7 @@ export const events = [
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy",
+                status: "Absent",
                 userId: "165688",
                 image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
@@ -80,7 +80,7 @@ export const events = [
                 name: "Marcus Rashford",
                 classification: "Freshman",
                 age:21,
-                status: "Tardy",
+                status: "Absent",
                 userId: "165688",
                 image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
@@ -208,7 +208,7 @@ export const events = [
     {   
         id:"tfftyh",
         name:"Wed Du Bois Council",
-        time:"1",
+        time:"1m",
         attendance:[
             {
                 name: "Joshua Umoru",
@@ -310,7 +310,7 @@ export const events = [
     {
         id:"bqasqiuo",
         name:"President's Covocation",
-        time:"live",
+        time:"3w",
         attendance:[
             {
                 name: "Joshua Umoru",
@@ -516,7 +516,7 @@ export const events = [
     {   
         id:"tfftyh",
         name:"Wed Du Bois Council",
-        time:"1",
+        time:"1m",
         attendance:[
             {
                 name: "Joshua Umoru",
@@ -618,7 +618,7 @@ export const events = [
     {
         id:"bqasqiuo",
         name:"President's Covocation",
-        time:"live",
+        time:"3w",
         attendance:[
             {
                 name: "Joshua Umoru",
@@ -824,7 +824,7 @@ export const events = [
     {   
         id:"tfftyh",
         name:"Wed Du Bois Council",
-        time:"1",
+        time:"1m",
         attendance:[
             {
                 name: "Joshua Umoru",
@@ -926,7 +926,7 @@ export const events = [
     {
         id:"bqasqiuo",
         name:"President's Covocation",
-        time:"live",
+        time:"3w",
         attendance:[
             {
                 name: "Joshua Umoru",
@@ -1132,7 +1132,7 @@ export const events = [
     {   
         id:"tfftyh",
         name:"Wed Du Bois Council",
-        time:"1",
+        time:"1m",
         attendance:[
             {
                 name: "Joshua Umoru",

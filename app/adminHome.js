@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableOpacity, View, Button } from 'react-native'
+import { StyleSheet, Text, TouchableOpacity, View, Button, Image } from 'react-native'
 import React from 'react'
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import axios from 'axios';
@@ -6,13 +6,21 @@ import { FlashList } from '@shopify/flash-list';
 import { events } from "./data.js";
 
 
-
 const AdminHome = ({navigation}) => {
   return (
     <View style={styles.container}>
-        <TouchableOpacity style={{alignSelf:'flex-end', marginBottom:10}}>
-            <FontAwesome name="user-circle-o" size={32} color="#202E4A" />
-        </TouchableOpacity>
+        <View style={{flexDirection:"row", justifyContent:'space-between', alignContent:"center", marginBottom:20}}>
+            <View style={{flexDirection:'row'}}>
+                <Text style={{fontSize:25, fontWeight:'bold'}}>Hi Israel</Text>
+                <Image
+                    source={require("../assets/images/wave.png")}
+                    style={{width:30, height:30, marginLeft:10}}
+                />
+            </View>
+            <TouchableOpacity>
+                <FontAwesome name="user-circle-o" size={32} color="#202E4A" />
+            </TouchableOpacity>
+        </View>
         {/* <View style={{alignSelf:'center', justifyContent:'center', flex:1}}>
             <Text style={{fontSize:38, fontWeight:'700'}}>No events yet</Text>
         </View> */}
@@ -25,7 +33,12 @@ const AdminHome = ({navigation}) => {
                     <TouchableOpacity onPress={()=>{navigation.navigate("Attendance", {
                     userDetails: item
                     }
-                    )}} style={styles.eventHolder}>
+                    )}} 
+                    style={[
+                        styles.eventHolder,
+                        item.time === "live" && styles.liveEventHolder
+                    ]}
+                    >
                         <Text style={styles.name}>{item.name}</Text>
                         <Text style={styles.time}>{item.time}</Text>
                     </TouchableOpacity>
@@ -72,8 +85,16 @@ const styles = StyleSheet.create({
         borderBottomWidth:0.5,
         borderColor:'rgba(128,128,128,0.3)',
         borderRadius:10,
-
     },
+    liveEventHolder:{
+        backgroundColor: '#d4fcd4', // Light green background
+        shadowColor: '#2ecc71', // Shadow color
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.3,
+        shadowRadius: 3,
+        elevation: 5, // For Android
+    },
+    
     name:{
         fontSize:16,
         fontWeight:"bold",
@@ -84,3 +105,4 @@ const styles = StyleSheet.create({
         fontWeight:"500",
     },
 })
+

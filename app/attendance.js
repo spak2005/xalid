@@ -2,6 +2,7 @@ import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
 import React from 'react'
 import { FlashList } from '@shopify/flash-list';
 import AntDesign from '@expo/vector-icons/AntDesign';
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 
 const Attendance = ({navigation, route}) => {
     const {userDetails} = route.params;
@@ -14,6 +15,16 @@ const Attendance = ({navigation, route}) => {
         showsVerticalScrollIndicator={false}
             data={userDetails.attendance}
             renderItem={({ item }) => {
+                 // Determine the icon based on the status
+                 let statusIcon = null;
+                 if (item.status === "On-time") {
+                     statusIcon = <AntDesign name="checkcircle" size={24} color="green" />;
+                 } else if (item.status === "Tardy") {
+                     statusIcon = <AntDesign name="closecircle" size={24} color="darkred" />;
+                 } else if (item.status === "Absent") {
+                     statusIcon = <AntDesign name="minuscircle" size={24} color="orange" />;
+                 }
+
                 return(
                     <TouchableOpacity style={styles.userHolder}>
                         <View style={{flexDirection:'row'}}>
@@ -26,7 +37,7 @@ const Attendance = ({navigation, route}) => {
                                 <Text style={styles.userId}>{item.userId}</Text>
                             </View>
                         </View>
-                        <AntDesign name="checkcircle" size={24} color="green" />
+                        {statusIcon}
                     </TouchableOpacity>
                 )
             }}
