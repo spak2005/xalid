@@ -13,7 +13,8 @@ exports.createEvent = async (req, res) => {
     // Create event
     const { data, error } = await supabase
       .from('events')
-      .insert([{ name, description, event_datetime, duration, location }]);
+      .insert([{ name, description, event_datetime, duration, location }])
+      .select(); 
 
     if (error) {
       console.error('Supabase fetch error:', error);
