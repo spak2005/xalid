@@ -6,7 +6,7 @@ const authenticateToken = require('../middlewares/authMiddleware');
 
 // GET /api/user/profile
 router.get('/profile', authenticateToken, async (req, res) => {
-  const userId = req.user.id;
+  const userId = req.user.userId;
 
   console.log('Authenticated User ID:', userId); // Debugging line
 
