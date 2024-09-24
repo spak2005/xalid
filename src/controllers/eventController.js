@@ -94,7 +94,6 @@ exports.deleteEvent = async (req, res) => {
   if (data.length === 0) {
     return res.status(404).json({ error: 'Event not found or already deleted' });
   }
-
   res.status(200).json({ message: 'Event deleted successfully' });
 };
 
