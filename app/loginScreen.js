@@ -13,6 +13,7 @@ import * as Yup from 'yup';
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { jwtDecode } from 'jwt-decode';
+import { JWT_TOKEN_KEY } from './constants';
 
 const LoginSchema = Yup.object().shape({
   email: Yup.string().email('Invalid email').required('Email is required'),
@@ -63,7 +64,11 @@ const LoginScreen = ({ navigation }) => {
       if (response.status === 200) {
         const { token } = response.data;
         // Store token securely
-        await AsyncStorage.setItem('@jwt_token', token);
+        // await AsyncStorage.setItem('@jwt_token', token);
+        await AsyncStorage.setItem(JWT_TOKEN_KEY, token);
+        const storedToken = await AsyncStorage.getItem(JWT_TOKEN_KEY);
+        console.log('Stored Token:', storedToken); // Temporary log
+      
         Alert.alert('Success', 'Logged in successfully!');
         // Navigate to main app or dashboard
         navigation.navigate('CameraScreen');

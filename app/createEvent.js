@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Button, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView, } from 'react-native';
+import { View, Text, TextInput, Button, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView, Alert } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { JWT_TOKEN_KEY } from './constants';
+import axios from 'axios';
+
+
 
 const CreateEvent = () => {
   const [eventName, setEventName] = useState('');
@@ -10,6 +15,8 @@ const CreateEvent = () => {
   const [eventDescription, setEventDescription] = useState('');
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showTimePicker, setShowTimePicker] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false); // To handle loading state
+
 
   const onDateChange = (event, selectedDate) => {
     const currentDate = selectedDate || eventDate;
@@ -23,16 +30,114 @@ const CreateEvent = () => {
     setEventTime(currentTime);
   };
 
-  const handleSubmit = () => {
-    // Handle form submission
-    console.log({
-      eventName,
-      eventDate,
-      eventTime,
-      eventLocation,
-      eventDescription
-    });
+  const getToken = async () => {
+    try {
+    //   const token = await AsyncStorage.getItem('userToken'); // Adjust the key as per your storage
+      const token = await AsyncStorage.getItem(JWT_TOKEN_KEY);
+      console.log('Retrieved Token:', token);
+      return token;
+    } catch (error) {
+      console.error('Error retrieving token:', error);
+      return null;
+    }
   };
+
+  const handleSubmit = async () => {
+    // Basic form validation
+    if (
+      !eventName.trim() ||
+      !eventLocation.trim() ||
+      !eventDescription.trim()
+    ) {
+      Alert.alert('Validation Error', 'Please fill all the fields.');
+      return;
+    }
+
+    // Combine date and time into a single Date object
+    const combinedDateTime = new Date(
+      eventDate.getFullYear(),
+      eventDate.getMonth(),
+      eventDate.getDate(),
+      eventTime.getHours(),
+      eventTime.getMinutes(),
+      eventTime.getSeconds()
+    );
+
+    // Convert to ISO 8601 string
+    const eventDateTimeISO = combinedDateTime.toISOString();
+
+    // Prepare the payload
+    const payload = {
+      name: eventName,
+      description: eventDescription,
+      event_datetime: eventDateTimeISO,
+      location: eventLocation,
+    };
+
+    try {
+      setIsSubmitting(true); // Start loading
+
+      const token = await getToken();
+
+      if (!token) {
+        Alert.alert(
+          'Authentication Error',
+          'Unable to retrieve authentication token.'
+        );
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Make the POST request
+      const response = await axios.post(
+        'https://xalid-e35c939cdbe5.herokuapp.com/api/events',
+        payload,
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (response.status === 201) {
+        Alert.alert('Success', 'Event created successfully!');
+        // Optionally, reset the form
+        setEventName('');
+        setEventLocation('');
+        setEventDescription('');
+        setEventDate(new Date());
+        setEventTime(new Date());
+      } else {
+        Alert.alert(
+          'Error',
+          'Something went wrong. Please try again later.'
+        );
+      }
+    } catch (error) {
+      console.error('Error creating event:', error);
+      // Handle specific error responses
+      if (error.response) {
+        // Server responded with a status other than 2xx
+        Alert.alert(
+          'Error',
+          error.response.data.message || 'Failed to create event.'
+        );
+      } else if (error.request) {
+        // Request was made but no response
+        Alert.alert(
+          'Network Error',
+          'No response from server. Please check your internet connection.'
+        );
+      } else {
+        // Something else happened
+        Alert.alert('Error', 'An unexpected error occurred.');
+      }
+    } finally {
+      setIsSubmitting(false); // End loading
+    }
+  };
+
 
   return (
     <KeyboardAvoidingView
@@ -192,3 +297,6 @@ const styles = StyleSheet.create({
 });
 
 export default CreateEvent;
+
+
+
