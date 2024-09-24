@@ -13,7 +13,7 @@ function authenticateToken(req, res, next) {
       return res.status(403).json({ error: 'Invalid token' });
     }
     console.log('Decoded Token:', decoded);
-    req.user = decoded; // Ensure 'id' is present in decoded token
+    req.user = decoded; 
     next();
   });
 };

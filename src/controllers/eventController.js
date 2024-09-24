@@ -33,7 +33,7 @@ exports.createEvent = async (req, res) => {
 };
 
 exports.getEventsByUser = async (req, res) => {
-  const userId = req.user.id; 
+  const userId = req.user.userId; 
 
   try {
     const { data, error } = await supabase
