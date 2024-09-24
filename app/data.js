@@ -8,20 +8,98 @@ export const events = [
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {   
@@ -33,45 +111,200 @@ export const events = [
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {   
         id:"tfftyh",
         name:"Wed Du Bois Council",
-        time:"1m",
+        time:"1",
         attendance:[
             {
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {
@@ -83,20 +316,98 @@ export const events = [
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {   
@@ -108,45 +419,200 @@ export const events = [
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {   
         id:"tfftyh",
         name:"Wed Du Bois Council",
-        time:"1m",
+        time:"1",
         attendance:[
             {
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {
@@ -158,20 +624,98 @@ export const events = [
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {   
@@ -183,45 +727,200 @@ export const events = [
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {   
         id:"tfftyh",
         name:"Wed Du Bois Council",
-        time:"1m",
+        time:"1",
         attendance:[
             {
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {
@@ -233,20 +932,98 @@ export const events = [
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {   
@@ -258,120 +1035,200 @@ export const events = [
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
+                classification: "Senior",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Cristiano Ronado",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
+                classification: "Sophomore",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Peter Mash",
+                classification: "Senior",
+                age:25,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     {   
         id:"tfftyh",
         name:"Wed Du Bois Council",
-        time:"1m",
+        time:"1",
         attendance:[
             {
                 name: "Joshua Umoru",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Abdulwadud Abdulkadir",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
                 name: "Aboki Johnbull",
                 classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
-        ]
-    },
-    {
-        id:"bqasqiuo",
-        name:"President's Covocation",
-        time:"live",
-        attendance:[
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
             {
-                name: "Joshua Umoru",
+                name: "Tochukwu Okezie",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Abdulwakil Abdulkadir",
+                classification: "Junior",
+                age:20,
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Dada Oluwapelumi",
+                classification: "Senior",
+                age:25,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Seun Adediwura",
                 classification: "Senior",
                 age:21,
-                status: "Tardy"
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
-                name: "Abdulwadud Abdulkadir",
-                classification: "Sophomore",
+                name: "Alexander Ogbonna",
+                classification: "Freshman",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
-                name: "Aboki Johnbull",
-                classification: "Junior",
-                age:25,
-                status: "Tardy"
-            }
-        ]
-    },
-    {   
-        id:"dhiwiwd",
-        name:"Charter Day",
-        time:"2w",
-        attendance:[
-            {
-                name: "Joshua Umoru",
+                name: "Cristiano Ronado",
                 classification: "Senior",
-                age:21,
-                status: "Tardy"
+                age:25,
+                status: "On-time",
+                userId: "165688"
             },
             {
-                name: "Abdulwadud Abdulkadir",
+                name: "Marcus Rashford",
+                classification: "Freshman",
+                age:21,
+                status: "Tardy",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
+            {
+                name: "Sam Altman",
                 classification: "Sophomore",
                 age:20,
-                status: "On-time"
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
             },
             {
-                name: "Aboki Johnbull",
-                classification: "Junior",
-                age:25,
-                status: "Tardy"
-            }
-        ]
-    },
-    {   
-        id:"tfftyh",
-        name:"Wed Du Bois Council",
-        time:"1m",
-        attendance:[
-            {
-                name: "Joshua Umoru",
+                name: "Peter Mash",
                 classification: "Senior",
-                age:21,
-                status: "Tardy"
-            },
-            {
-                name: "Abdulwadud Abdulkadir",
-                classification: "Sophomore",
-                age:20,
-                status: "On-time"
-            },
-            {
-                name: "Aboki Johnbull",
-                classification: "Junior",
                 age:25,
-                status: "Tardy"
-            }
+                status: "On-time",
+                userId: "165688",
+                image: "https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU"
+            },
         ]
     },
     

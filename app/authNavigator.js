@@ -6,6 +6,7 @@ import CameraScreen from './CameraScreen';
 import AdminHome from "./adminHome";
 import CreateEvent from "./createEvent";
 import React from 'react';
+import Attendance from "./attendance"
 
 export function AuthNavigator() {
   const Stack = createNativeStackNavigator();
@@ -18,6 +19,7 @@ export function AuthNavigator() {
       <Stack.Screen name='CameraScreen' component={CameraScreen} />
       <Stack.Screen name='AdminHome' component={AdminHome} />
       <Stack.Screen name='CreateEvent' component={CreateEvent} />
+      <Stack.Screen name='Attendance' component={Attendance} />
     </Stack.Navigator>
   );
 }

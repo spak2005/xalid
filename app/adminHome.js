@@ -19,10 +19,13 @@ const AdminHome = ({navigation}) => {
 
         <FlashList
             data={events}
-            showsHorizontalScrollIndicator={false}
+            showsVerticalScrollIndicator={false}
             renderItem={({ item }) => {
                 return(
-                    <TouchableOpacity style={styles.eventHolder}>
+                    <TouchableOpacity onPress={()=>{navigation.navigate("Attendance", {
+                    userDetails: item
+                    }
+                    )}} style={styles.eventHolder}>
                         <Text style={styles.name}>{item.name}</Text>
                         <Text style={styles.time}>{item.time}</Text>
                     </TouchableOpacity>
@@ -78,6 +81,6 @@ const styles = StyleSheet.create({
     },
     time:{
         fontSize:16,
-        fontWeight:500,
+        fontWeight:"500",
     },
 })
