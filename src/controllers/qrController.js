@@ -125,7 +125,7 @@ exports.verifyQRCode = async (req, res) => {
       .from('attendance')
       .insert([{
         event_id: eventId,
-        student_id: req.user.userId, // Assuming you have student_id in token
+        user_id: req.user.userId, // Assuming you have student_id in token
         timestamp: currentTime.toISOString(),
       }]);
 
