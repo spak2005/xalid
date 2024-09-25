@@ -17,7 +17,7 @@ const AdminHome = ({navigation}) => {
                     style={{width:30, height:30, marginLeft:10}}
                 />
             </View>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={()=>navigation.navigate("ProfileScreen")}>
                 <FontAwesome name="user-circle-o" size={32} color="#202E4A" />
             </TouchableOpacity>
         </View>

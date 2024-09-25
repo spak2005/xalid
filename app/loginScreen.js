@@ -32,7 +32,18 @@ const LoginScreen = ({ navigation }) => {
         const currentTime = Date.now() / 1000; // in seconds
         if (decoded.exp > currentTime) {
           // Token is valid, navigate to HomeScreen
-          navigation.navigate('CameraScreen');
+          
+          if(decoded.role == 'admin'){
+            navigation.replace('AdminHome');
+          }
+          else if (decoded.role == 'student'){
+            console.log(decoded.role)
+            navigation.replace('CameraScreen');
+          }
+          else{
+            Alert.alert("Error", "Unknown user role.");
+          }
+          
         } else {
           // Token expired, remove it
           await AsyncStorage.removeItem('@jwt_token');
@@ -60,18 +71,23 @@ const LoginScreen = ({ navigation }) => {
           },
         }
       );
-
+  
       if (response.status === 200) {
         const { token } = response.data;
         // Store token securely
-        // await AsyncStorage.setItem('@jwt_token', token);
         await AsyncStorage.setItem(JWT_TOKEN_KEY, token);
-        const storedToken = await AsyncStorage.getItem(JWT_TOKEN_KEY);
-        console.log('Stored Token:', storedToken); // Temporary log
-      
-        Alert.alert('Success', 'Logged in successfully!');
-        // Navigate to main app or dashboard
-        navigation.navigate('CameraScreen');
+  
+        // Decode the token to get user role
+        const decoded = jwtDecode(token);
+  
+        // Navigate based on user role
+        if (decoded.role === 'admin') {
+          navigation.replace('AdminHome');
+        } else if (decoded.role === 'student') {
+          navigation.replace('CameraScreen');
+        } else {
+          Alert.alert('Error', 'Unknown user role.');
+        }
       } else {
         Alert.alert('Error', 'Something went wrong. Please try again.');
       }
@@ -86,6 +102,7 @@ const LoginScreen = ({ navigation }) => {
       setLoading(false); // Stop loading indicator
     }
   };
+  
 
   return (
     <View style={styles.container}>
@@ -209,3 +226,5 @@ const styles = StyleSheet.create({
 });
 
 export default LoginScreen;
+
+
