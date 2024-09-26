@@ -88,22 +88,19 @@ export default function CameraScreen({navigation}) {
   };
   return (
     <SafeAreaView style={styles.container}>
-    <View style={styles.header}>
-      <Text style={styles.headerText}>SCAN CODE</Text>
-      <TouchableOpacity
-        style={styles.profileIcon}
-        onPress={() => navigation.navigate('ProfileScreen')}
-      >
-        <FontAwesome name="user-circle" size={24} color="#fff" />
-      </TouchableOpacity>
-    </View>
 
-      {/* Camera View */}
       <CameraView
         onBarcodeScanned={handleBarCodeScanned}
         style={styles.camera}
         //type={"back"}
       >
+              {/* Profile Icon */}
+      <TouchableOpacity
+        style={styles.profileIcon}
+        onPress={() => navigation.navigate('ProfileScreen')}
+      >
+        <FontAwesome name="user-circle-o" size={35} color="#fff" />
+      </TouchableOpacity>
         {scanned && (
           <View style={styles.scanAgainContainer}>
             <Button title={'Tap to Scan Again'} onPress={() => setScanned(false)} />
@@ -128,21 +125,11 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     fontSize: 16,
   },
-  header: {
-    height: 60, // Adjust height as needed
-    backgroundColor: '#202E4A', // Header background color
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingTop: 15, // For status bar spacing
-  },
-  headerText: {
-    color: '#fff', // Header text color
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
   profileIcon: {
-    // Optional: Add padding if needed
-    padding: 5,
+    position: 'absolute',
+    top: 20, 
+    right: 20, 
+    zIndex: 1, 
   },
   camera: {
     flex: 1,
