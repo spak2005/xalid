@@ -58,3 +58,53 @@ exports.checkIn = async (req, res) => {
 
   res.json({ message: 'Attendance recorded successfully' });
 };
+
+
+exports.getAttendanceRecords = async (req, res) => {
+  const eventId = req.params.eventId;
+
+  console.log(`Fetching attendance records for eventId: ${eventId}`);
+
+  // Check if user is admin
+  if (req.user.role !== 'admin') {
+    console.warn(`Access denied for user with role: ${req.user.role}`);
+    return res.status(403).json({ error: 'Access denied' });
+  }
+
+  try {
+    // Fetch attendance records and join with users table to get attendee details
+    const { data: attendanceRecords, error } = await supabase
+      .from('attendance')
+      .select(`
+      user_id,
+        users (
+          name,
+          email,
+          schoolId
+        )
+      `)
+      .eq('event_id', eventId);
+
+    if (error) {
+      console.error(`Supabase fetch error: ${error.message}`);
+      return res.status(500).json({ error: 'Failed to fetch attendance records' });
+    }
+
+    if (!attendanceRecords || attendanceRecords.length === 0) {
+      return res.status(404).json({ error: 'No attendance records found for this event' });
+    }
+
+    // Map the attendance records to extract desired user details
+    const attendees = attendanceRecords.map(record => ({
+      studentId: record.user_id,
+      name: record.users.name,
+      email: record.users.email,
+      schoolId: record.users.schoolId,
+    }));
+
+    res.status(200).json({ attendees });
+  } catch (err) {
+    console.error('Server error:', err);
+    res.status(500).json({ error: 'Server error' });
+  }
+};
