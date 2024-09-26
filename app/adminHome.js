@@ -56,6 +56,8 @@ const AdminHome = ({navigation}) => {
     fetchEvents();
   }, []);
 
+  
+
   if (loading) {
     return (
       <View style={styles.container}>
@@ -87,15 +89,19 @@ const AdminHome = ({navigation}) => {
         data={events}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => {
-          const eventDate = new Date(item.event_datetime);
-          const isLive = eventDate <= new Date(); // Simple check if the event is live
-
+            const eventDate = new Date(item.event_datetime);
+    
+            const durationMs = item.duration * 60 * 1000;
+            
+            const eventEndTime = new Date(eventDate.getTime() + durationMs);
+            
+            const isLive = new Date() >= eventDate && new Date() <= eventEndTime;
           return (
             <TouchableOpacity
               onPress={() =>
-                navigation.navigate('Attendance', {
+                {navigation.navigate('Attendance', {
                   userDetails: item,
-                })
+                }), console.log(durationMs)}
               }
               style={[
                 styles.eventHolder,

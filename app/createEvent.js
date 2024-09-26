@@ -10,6 +10,7 @@ import axios from 'axios';
 const CreateEvent = ({navigation}) => {
   const [eventName, setEventName] = useState('');
   const [eventLocation, setEventLocation] = useState('');
+  const [eventDuration, setEventDuration] = useState('');
   const [eventDate, setEventDate] = useState(new Date());
   const [eventTime, setEventTime] = useState(new Date());
   const [eventDescription, setEventDescription] = useState('');
@@ -47,7 +48,8 @@ const CreateEvent = ({navigation}) => {
     if (
       !eventName.trim() ||
       !eventLocation.trim() ||
-      !eventDescription.trim()
+      !eventDescription.trim()||
+      !eventDuration.trim()
     ) {
       Alert.alert('Validation Error', 'Please fill all the fields.');
       return;
@@ -72,6 +74,7 @@ const CreateEvent = ({navigation}) => {
       description: eventDescription,
       event_datetime: eventDateTimeISO,
       location: eventLocation,
+      duration: eventDuration,
     };
 
     try {
@@ -203,6 +206,16 @@ const CreateEvent = ({navigation}) => {
         </View>
 
       {/* <Text style={styles.label}>Event Description</Text> */}
+      <TextInput
+        style={[styles.input, {marginTop:15}]}
+        value={eventDuration}
+        onChangeText={setEventDuration}
+        placeholder="Enter event duration in minutes"
+        placeholderTextColor="#999"
+        autoCapitalize="none"
+        keyboardType="numeric"
+      />
+
       <TextInput
         style={[styles.input, {marginTop:15}]}
         value={eventLocation}
