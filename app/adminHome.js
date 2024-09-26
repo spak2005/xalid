@@ -1,12 +1,70 @@
 import { StyleSheet, Text, TouchableOpacity, View, Button, Image } from 'react-native'
-import React from 'react'
+import React, { useState, useEffect } from 'react';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import axios from 'axios';
 import { FlashList } from '@shopify/flash-list';
 import { events } from "./data.js";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { jwtDecode } from 'jwt-decode';
+import { JWT_TOKEN_KEY } from './constants';
+
 
 
 const AdminHome = ({navigation}) => {
+    
+    const [events, setEvents] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const token = await AsyncStorage.getItem('@jwt_token');
+        if (!token) {
+          Alert.alert('Authentication Error', 'Unable to retrieve authentication token.');
+          return;
+        }
+
+        const response = await axios.get(
+          'https://xalid-e35c939cdbe5.herokuapp.com/api/events/user',
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (response.status === 200) {
+          setEvents(response.data.events);
+        } else {
+          Alert.alert('Error', 'Failed to fetch events.');
+        }
+      } catch (error) {
+        console.error('Error fetching events:', error);
+        if (error.response) {
+          Alert.alert('Error', error.response.data.message || 'Failed to fetch events.');
+        } else if (error.request) {
+          Alert.alert('Network Error', 'No response from server. Please check your internet connection.');
+        } else {
+          Alert.alert('Error', 'An unexpected error occurred.');
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchEvents();
+  }, []);
+
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <Text>Loading events...</Text>
+      </View>
+    );
+  }
+
+
   return (
     <View style={styles.container}>
         <View style={{flexDirection:"row", justifyContent:'space-between', alignContent:"center", marginBottom:20}}>
@@ -25,27 +83,32 @@ const AdminHome = ({navigation}) => {
             <Text style={{fontSize:38, fontWeight:'700'}}>No events yet</Text>
         </View> */}
 
-        <FlashList
-            data={events}
-            showsVerticalScrollIndicator={false}
-            renderItem={({ item }) => {
-                return(
-                    <TouchableOpacity onPress={()=>{navigation.navigate("Attendance", {
-                    userDetails: item
-                    }
-                    )}} 
-                    style={[
-                        styles.eventHolder,
-                        item.time === "live" && styles.liveEventHolder
-                    ]}
-                    >
-                        <Text style={styles.name}>{item.name}</Text>
-                        <Text style={styles.time}>{item.time}</Text>
-                    </TouchableOpacity>
-                )
-            }}
-            estimatedItemSize={200}
-        />
+<FlashList
+        data={events}
+        showsVerticalScrollIndicator={false}
+        renderItem={({ item }) => {
+          const eventDate = new Date(item.event_datetime);
+          const isLive = eventDate <= new Date(); // Simple check if the event is live
+
+          return (
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('Attendance', {
+                  userDetails: item,
+                })
+              }
+              style={[
+                styles.eventHolder,
+                isLive && styles.liveEventHolder,
+              ]}
+            >
+              <Text style={styles.name}>{item.name}</Text>
+              <Text style={styles.time}>{eventDate.toLocaleString()}</Text>
+            </TouchableOpacity>
+          );
+        }}
+        estimatedItemSize={200}
+      />
         <TouchableOpacity style={styles.createEventBtn} onPress={() => navigation.navigate("CreateEvent")}>
             <Text style={styles.createEventText}>New Event</Text>
         </TouchableOpacity>

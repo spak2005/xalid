@@ -7,7 +7,7 @@ import axios from 'axios';
 
 
 
-const CreateEvent = () => {
+const CreateEvent = ({navigation}) => {
   const [eventName, setEventName] = useState('');
   const [eventLocation, setEventLocation] = useState('');
   const [eventDate, setEventDate] = useState(new Date());
@@ -108,6 +108,7 @@ const CreateEvent = () => {
         setEventDescription('');
         setEventDate(new Date());
         setEventTime(new Date());
+        navigation.navigate("AdminHome");
       } else {
         Alert.alert(
           'Error',
