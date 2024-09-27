@@ -76,6 +76,7 @@ exports.getAttendanceRecords = async (req, res) => {
     const { data: attendanceRecords, error } = await supabase
       .from('attendance')
       .select(`
+      check_in_time,
       user_id,
         users (
           name,
@@ -100,6 +101,7 @@ exports.getAttendanceRecords = async (req, res) => {
       name: record.users.name,
       email: record.users.email,
       schoolId: record.users.schoolId,
+      checkInTime: record.users.check_in_time,
     }));
 
     res.status(200).json({ attendees });
