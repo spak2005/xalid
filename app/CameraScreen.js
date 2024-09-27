@@ -34,25 +34,29 @@ export default function CameraScreen({navigation}) {
     );
   }
 
-  const handleBarCodeScanned = async ({ type, data }) => {
+  const handleBarCodeScanned = async ({ data }) => {
     if (!scanned) {
       setScanned(true);
       try {
+        console.log('Scanned Data:', data); // Log the raw scanned data
+  
         // Parse the QR code data
-        const qrData = JSON.parse(data.data);
+        const qrData = JSON.parse(data); // Corrected parsing
         const { eventId, timestamp, token } = qrData;
-
+  
+        console.log('Parsed QR Data:', qrData); // Log the parsed QR data
+  
         // Get the student's token from AsyncStorage
         const studentToken = await AsyncStorage.getItem('@jwt_token');
-
+  
         if (!studentToken) {
           Alert.alert('Error', 'You must be logged in to check in');
           return;
         }
-
+  
         // Send POST request to record attendance
         const response = await axios.post(
-          'https://xalid-e35c939cdbe5.herokuapp.com/api/attendance/checkin',
+          'https://xalid-e35c939cdbe5.herokuapp.com/api/qr/verify',
           {
             eventId,
             timestamp,
@@ -65,7 +69,7 @@ export default function CameraScreen({navigation}) {
             },
           }
         );
-
+  
         if (response.status === 200) {
           Alert.alert('Success', 'Attendance recorded successfully');
         } else {
@@ -73,13 +77,15 @@ export default function CameraScreen({navigation}) {
         }
       } catch (error) {
         console.error('Check-in Error:', error);
-
+  
         if (axios.isAxiosError(error)) {
           if (error.response && error.response.data && error.response.data.error) {
             Alert.alert('Error', error.response.data.error);
           } else {
             Alert.alert('Error', 'Failed to record attendance');
           }
+        } else if (error instanceof SyntaxError) {
+          Alert.alert('Error', 'Invalid QR code format');
         } else {
           Alert.alert('Error', 'An unexpected error occurred.');
         }

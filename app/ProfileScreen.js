@@ -1,24 +1,10 @@
 // src/screens/ProfileScreen.tsx
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator, Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { jwtDecode } from 'jwt-decode';
 import axios from 'axios';
-
-// interface DecodedToken {
-//   id: string;   // User ID from JWT
-//   role: string; // User role ('admin' or 'student')
-//   exp: number;
-//   iat: number;
-// }
-
-// interface User {
-//   id: string;
-//   name: string;
-//   email: string;
-//   role: string;
-//   // Add other fields as necessary
-// }
+import { FontAwesome } from '@expo/vector-icons';
 
 const ProfileScreen = ({ navigation }) => {
   const [user, setUser] = useState(null);
@@ -92,21 +78,26 @@ const ProfileScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Profile</Text>
+      {/* Profile Icon */}
+      <View style={styles.profileIconContainer}>
+        <FontAwesome name="user-circle-o" size={120} color="#202E4A" />
+      </View>
+
+      {/* User Information */}
       {user ? (
         <View style={styles.infoContainer}>
-          <Text style={styles.label}>Name:</Text>
-          <Text style={styles.value}>{user.name}</Text>
+          <Text style={styles.name}>{user.name}</Text>
+          <Text style={styles.email}>{user.email}</Text>
 
-          <Text style={styles.label}>Email:</Text>
-          <Text style={styles.value}>{user.email}</Text>
+          <View style={styles.roleContainer}>
+            <FontAwesome name="user" size={20} color="#202E4A" />
+            <Text style={styles.roleText}>{user.role.charAt(0).toUpperCase() + user.role.slice(1)}</Text>
+          </View>
 
-          <Text style={styles.label}>Role:</Text>
-          <Text style={styles.value}>{user.role}</Text>
-
-          {/* Sign Out Button */}
-          <TouchableOpacity style={styles.button} onPress={handleSignOut}>
-            <Text style={styles.buttonText}>Sign Out</Text>
+          {/* Logout Button */}
+          <TouchableOpacity style={styles.logoutButton} onPress={handleSignOut}>
+            <FontAwesome name="sign-out" size={20} color="#fff" style={styles.logoutIcon} />
+            <Text style={styles.logoutText}>Logout</Text>
           </TouchableOpacity>
         </View>
       ) : (
@@ -119,51 +110,66 @@ const ProfileScreen = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 16,
-    paddingTop: 50,
     backgroundColor: '#fff',
+    alignItems: 'center',
+    paddingTop: 50, // Adjust as needed
+    paddingHorizontal: 20,
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    marginBottom: 20,
+  profileIconContainer: {
+    marginBottom: 30,
   },
   infoContainer: {
-    marginTop: 20,
-  },
-  label: {
-    fontSize: 18,
-    fontWeight: '600',
-    marginTop: 10,
-  },
-  value: {
-    fontSize: 16,
-    marginTop: 5,
-  },
-  button: {
-    backgroundColor: '#202E4A',
-    paddingVertical: 12,
-    borderRadius: 8,
-    marginTop: 30,
+    width: '100%',
     alignItems: 'center',
-    justifyContent: 'center',
-    height: 50,
   },
-  buttonText: {
-    color: '#fff',
-    fontWeight: 'bold',
+  name: {
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#202E4A',
+    marginBottom: 5,
+  },
+  email: {
     fontSize: 18,
+    color: '#666',
+    marginBottom: 20,
+  },
+  roleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 30,
+  },
+  roleText: {
+    fontSize: 20,
+    color: '#202E4A',
+    marginLeft: 10,
+    fontWeight: '600',
+  },
+  logoutButton: {
+    flexDirection: 'row',
+    backgroundColor: '#202E4A',
+    paddingVertical: 15,
+    paddingHorizontal: 30,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  logoutIcon: {
+    marginRight: 10,
+  },
+  logoutText: {
+    color: '#fff',
+    fontSize: 20,
+    fontWeight: '600',
   },
   errorText: {
     color: 'red',
     textAlign: 'center',
     marginTop: 20,
+    fontSize: 16,
   },
 });
 
