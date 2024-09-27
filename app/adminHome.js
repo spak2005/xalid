@@ -86,35 +86,80 @@ const AdminHome = ({navigation}) => {
         </View> */}
 
 <FlashList
-        data={events}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => {
-            const eventDate = new Date(item.event_datetime);
+  data={events}
+  showsVerticalScrollIndicator={false}
+  renderItem={({ item }) => {
+    const eventDate = new Date(item.event_datetime);
+    const durationMs = item.duration * 60 * 1000;
+    const eventEndTime = new Date(eventDate.getTime() + durationMs);
     
-            const durationMs = item.duration * 60 * 1000;
-            
-            const eventEndTime = new Date(eventDate.getTime() + durationMs);
-            
-            const isLive = new Date() >= eventDate && new Date() <= eventEndTime;
-          return (
-            <TouchableOpacity
-              onPress={() =>
-                {navigation.navigate('Attendance', {
-                  userDetails: item,
-                }), console.log(durationMs)}
-              }
-              style={[
-                styles.eventHolder,
-                isLive && styles.liveEventHolder,
-              ]}
-            >
-              <Text style={styles.name}>{item.name}</Text>
-              <Text style={styles.time}>{eventDate.toLocaleString()}</Text>
-            </TouchableOpacity>
-          );
-        }}
-        estimatedItemSize={200}
-      />
+    const now = new Date();
+    const isLive = now >= eventDate && now <= eventEndTime;
+
+    // Function to calculate the time difference
+    const calculateTimeDifference = (startDate, endDate) => {
+      const differenceMs = endDate - startDate; // Time difference in milliseconds
+
+      const minutes = Math.floor(differenceMs / (1000 * 60));
+      const hours = Math.floor(minutes / 60);
+      const days = Math.floor(hours / 24);
+      const weeks = Math.floor(days / 7);
+      const months = Math.floor(days / 30); // Approximation
+      const years = Math.floor(months / 12);
+
+      if (Math.abs(minutes) < 60) {
+        return `${minutes}m`; // Return minutes if less than an hour
+      } else if (Math.abs(hours) < 24) {
+        return `${hours}h`; // Return hours if less than a day
+      } else if (Math.abs(days) < 7) {
+        return `${days}d`; // Return days if less than a week
+      } else if (Math.abs(weeks) < 4) {
+        return `${weeks}w`; // Return weeks if less than a month
+      } else if (Math.abs(months) < 12) {
+        return `${months}m`; // Return months if less than a year
+      } else {
+        return `${years}y`; // Return years otherwise
+      }
+    };
+
+    // Calculate time difference between now and the event start time
+    const timeUntilEvent = calculateTimeDifference(now, eventEndTime);
+
+    // Check if the event is in the past or future
+    const isInThePast = now > eventDate;
+
+    // Ensure timeBeforeDisplayed removes any negative signs for display
+    const timeBeforeDisplayed = Math.abs(parseInt(timeUntilEvent, 10));
+
+    // Properly handle "away" or "ago"
+    const timeDisplayed = `${timeBeforeDisplayed}${timeUntilEvent.slice(-1)}`; // Extracts the last character (m, h, d, w, m, y)
+
+    return (
+      <TouchableOpacity
+        onPress={() =>
+          navigation.navigate('Attendance', {
+            // userDetails: item,
+            eventId: item.id,
+            eventDate: eventDate,
+          })
+        }
+        style={[
+          styles.eventHolder,
+          isLive && styles.liveEventHolder,
+        ]}
+      >
+        <Text style={styles.name}>{item.name}</Text>
+        <Text style={styles.time}>
+          {isLive
+            ? 'Live'
+            : `${timeDisplayed} ${isInThePast ? 'ago' : 'away'}`}
+        </Text>
+      </TouchableOpacity>
+    );
+  }}
+  estimatedItemSize={200}
+/>
+
         <TouchableOpacity style={styles.createEventBtn} onPress={() => navigation.navigate("CreateEvent")}>
             <Text style={styles.createEventText}>New Event</Text>
         </TouchableOpacity>
