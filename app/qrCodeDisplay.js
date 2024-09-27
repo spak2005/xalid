@@ -4,11 +4,13 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const QrCodeDisplay = ({ navigation, route }) => {
-    const {eventId} = route.params;
+  const { eventId } = route.params;
   const [qrCodeData, setQrCodeData] = useState(null); // State to store QR code data
   const [loading, setLoading] = useState(true); // State to manage loading
 
   useEffect(() => {
+    let isMounted = true; // Flag to prevent state updates on unmounted component
+
     const fetchQrCode = async () => {
       try {
         // Retrieve the admin token from AsyncStorage
@@ -19,16 +21,22 @@ const QrCodeDisplay = ({ navigation, route }) => {
         }
 
         // Make the GET request to the QR code generation API
-        const response = await axios.get(`https://xalid-e35c939cdbe5.herokuapp.com/api/qr/${eventId}`, {
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const response = await axios.get(
+          `https://xalid-e35c939cdbe5.herokuapp.com/api/qr/${eventId}`,
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
 
         // Check if the response is successful
         if (response.status === 200 && response.data.qrImage) {
-          setQrCodeData(response.data.qrImage); // Store the base64 QR code image
+          if (isMounted) {
+            setQrCodeData(response.data.qrImage); // Store the base64 QR code image
+            setLoading(false); // Stop the loading indicator
+          }
         } else {
           Alert.alert('Error', 'Failed to generate QR code.');
         }
@@ -37,16 +45,29 @@ const QrCodeDisplay = ({ navigation, route }) => {
         if (error.response) {
           Alert.alert('Error', error.response.data.message || 'Failed to generate QR code.');
         } else if (error.request) {
-          Alert.alert('Network Error', 'No response from server. Please check your internet connection.');
+          Alert.alert(
+            'Network Error',
+            'No response from server. Please check your internet connection.'
+          );
         } else {
           Alert.alert('Error', 'An unexpected error occurred.');
         }
-      } finally {
-        setLoading(false); // Stop the loading indicator
       }
     };
 
+    // Fetch the QR code immediately when the component mounts
     fetchQrCode();
+
+    // Set up a timer to fetch the QR code every 5 seconds
+    const interval = setInterval(() => {
+      fetchQrCode();
+    }, 5000);
+
+    // Clean up the interval when the component unmounts
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
   }, [eventId]);
 
   if (loading) {
@@ -83,7 +104,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   qrImage: {
-    width: 300,   // Adjust the size of the QR code
+    width: 300, // Adjust the size of the QR code
     height: 300,
     resizeMode: 'contain',
   },
