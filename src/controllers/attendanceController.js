@@ -101,7 +101,7 @@ exports.getAttendanceRecords = async (req, res) => {
       name: record.users.name,
       email: record.users.email,
       schoolId: record.users.schoolId,
-      checkInTime: record.users.check_in_time,
+      checkInTime: record.check_in_time,
     }));
 
     res.status(200).json({ attendees });
