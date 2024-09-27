@@ -8,6 +8,7 @@ import CreateEvent from "./createEvent";
 import React from 'react';
 import Attendance from "./attendance"
 import ProfileScreen from './ProfileScreen';
+import QrCodeDisplay from "./qrCodeDisplay"
 
 export function AuthNavigator() {
   const Stack = createNativeStackNavigator();
@@ -22,6 +23,7 @@ export function AuthNavigator() {
       <Stack.Screen name='CreateEvent' component={CreateEvent} />
       <Stack.Screen name='Attendance' component={Attendance} />
       <Stack.Screen name='ProfileScreen' component={ProfileScreen} />
+      <Stack.Screen name='QrCodeDisplay' component={QrCodeDisplay} />
     </Stack.Navigator>
   );
 }

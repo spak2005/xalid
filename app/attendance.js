@@ -6,6 +6,9 @@ import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { jwtDecode } from 'jwt-decode';
 import axios from 'axios';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import Entypo from '@expo/vector-icons/Entypo';
+
 
 
 const Attendance = ({navigation, route}) => {
@@ -67,8 +70,15 @@ const Attendance = ({navigation, route}) => {
     const {userDetails} = route.params;
   return (
     <View style={styles.container}>
-        <View>
-            <Text style={styles.header}>Attendance</Text>
+        <View style={styles.header}>
+            <Entypo name="dots-three-horizontal" size={24} color="black" />
+            <Text style={styles.headerText}>Attendance</Text>
+            <TouchableOpacity onPress={()=>{navigation.navigate("QrCodeDisplay",
+        {
+            eventId: eventId
+        })}}>
+                <MaterialIcons name="qr-code-scanner" size={24} color="black" />
+            </TouchableOpacity>
         </View>
         <FlashList
         showsVerticalScrollIndicator={false}
@@ -119,6 +129,10 @@ const styles = StyleSheet.create({
         paddingVertical:10
     },
     header:{
+        flexDirection:'row',
+        justifyContent:'space-between',
+    },
+    headerText:{
         fontSize:30,
         fontWeight:'bold',
         alignSelf:'center',
