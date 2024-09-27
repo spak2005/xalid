@@ -101,7 +101,7 @@ exports.verifyQRCode = async (req, res) => {
 
     // Verify timestamp is within acceptable range (e.g., within the last 10 seconds)
     const timeDifference = Math.abs(currentTime.getTime() - timestamp);
-    if (timeDifference > 120000) { // 10 seconds tolerance 10000
+    if (timeDifference > 5000) { 
       console.warn('QR code has expired');
       return res.status(400).json({ error: 'QR code has expired' });
     }
