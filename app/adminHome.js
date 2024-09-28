@@ -76,11 +76,42 @@ const AdminHome = ({ navigation }) => {
       );
   }
 
+  const calculateTimeDifference = (date1, date2) => {
+    const diffMs = date2 - date1;
+    const seconds = Math.floor(Math.abs(diffMs) / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+    const weeks = Math.floor(days / 7);
+    const months = Math.floor(days / 30);
+    const years = Math.floor(months / 12);
+
+    if (years > 0) return `${years}y`;
+    if (months > 0) return `${months}m`;
+    if (weeks > 0) return `${weeks}w`;
+    if (days > 0) return `${days}d`;
+    if (hours > 0) return `${hours}h`;
+    if (minutes > 0) return `${minutes}m`;
+    return `${seconds}s`;
+  };
+
+  const getEventStatus = (eventDate, eventEndTime) => {
+    const now = new Date();
+    if (now >= eventDate && now <= eventEndTime) {
+      return 'Live';
+    }
+    if (now < eventDate) {
+      return `${calculateTimeDifference(now, eventDate)} away`;
+    }
+    return `${calculateTimeDifference(eventEndTime, now)} ago`;
+  };
+
+
   return (
       <View style={styles.container}>
           <View style={styles.header}>
               <View style={styles.greetingContainer}>
-                  <Text style={styles.greetingText}>Hi Israel</Text>
+                  <Text style={styles.greetingText}>Hi There</Text>
                   <Image
                       source={require("../assets/images/wave.png")}
                       style={styles.waveImage}
@@ -98,47 +129,47 @@ const AdminHome = ({ navigation }) => {
                   const eventDate = new Date(item.event_datetime);
                   const durationMs = item.duration * 60 * 1000;
                   const eventEndTime = new Date(eventDate.getTime() + durationMs);
-                  
-                  const now = new Date();
-                  const isLive = now >= eventDate && now <= eventEndTime;
 
-                  // Function to calculate the time difference
-                  const calculateTimeDifference = (startDate, endDate) => {
-                      const differenceMs = endDate - startDate; // Time difference in milliseconds
+                  const eventStatus = getEventStatus(eventDate, eventEndTime);
+                  const isLive = eventStatus === 'Live';
 
-                      const minutes = Math.floor(differenceMs / (1000 * 60));
-                      const hours = Math.floor(minutes / 60);
-                      const days = Math.floor(hours / 24);
-                      const weeks = Math.floor(days / 7);
-                      const months = Math.floor(days / 30); // Approximation
-                      const years = Math.floor(months / 12);
+                  // // Function to calculate the time difference
+                  // const calculateTimeDifference = (startDate, endDate) => {
+                  //     const differenceMs = endDate - startDate; // Time difference in milliseconds
 
-                      if (Math.abs(minutes) < 60) {
-                          return `${minutes}m`; // Return minutes if less than an hour
-                      } else if (Math.abs(hours) < 24) {
-                          return `${hours}h`; // Return hours if less than a day
-                      } else if (Math.abs(days) < 7) {
-                          return `${days}d`; // Return days if less than a week
-                      } else if (Math.abs(weeks) < 4) {
-                          return `${weeks}w`; // Return weeks if less than a month
-                      } else if (Math.abs(months) < 12) {
-                          return `${months}m`; // Return months if less than a year
-                      } else {
-                          return `${years}y`; // Return years otherwise
-                      }
-                  };
+                  //     const minutes = Math.floor(differenceMs / (1000 * 60));
+                  //     const hours = Math.floor(minutes / 60);
+                  //     const days = Math.floor(hours / 24);
+                  //     const weeks = Math.floor(days / 7);
+                  //     const months = Math.floor(days / 30); // Approximation
+                  //     const years = Math.floor(months / 12);
 
-                  // Calculate time difference between now and the event end time
-                  const timeUntilEvent = calculateTimeDifference(now, eventEndTime);
+                  //     if (Math.abs(minutes) < 60) {
+                  //         return `${minutes}m`; // Return minutes if less than an hour
+                  //     } else if (Math.abs(hours) < 24) {
+                  //         return `${hours}h`; // Return hours if less than a day
+                  //     } else if (Math.abs(days) < 7) {
+                  //         return `${days}d`; // Return days if less than a week
+                  //     } else if (Math.abs(weeks) < 4) {
+                  //         return `${weeks}w`; // Return weeks if less than a month
+                  //     } else if (Math.abs(months) < 12) {
+                  //         return `${months}m`; // Return months if less than a year
+                  //     } else {
+                  //         return `${years}y`; // Return years otherwise
+                  //     }
+                  // };
 
-                  // Check if the event is in the past or future
-                  const isInThePast = now > eventDate;
+                  // // Calculate time difference between now and the event end time
+                  // const timeUntilEvent = calculateTimeDifference(now, eventEndTime);
 
-                  // Ensure timeBeforeDisplayed removes any negative signs for display
-                  const timeBeforeDisplayed = Math.abs(parseInt(timeUntilEvent, 10));
+                  // // Check if the event is in the past or future
+                  // const isInThePast = now > eventDate;
 
-                  // Properly handle "away" or "ago"
-                  const timeDisplayed = `${timeBeforeDisplayed}${timeUntilEvent.slice(-1)}`; // Extracts the last character (m, h, d, w, m, y)
+                  // // Ensure timeBeforeDisplayed removes any negative signs for display
+                  // const timeBeforeDisplayed = Math.abs(parseInt(timeUntilEvent, 10));
+
+                  // // Properly handle "away" or "ago"
+                  // const timeDisplayed = `${timeBeforeDisplayed}${timeUntilEvent.slice(-1)}`; // Extracts the last character (m, h, d, w, m, y)
 
                   return (
                       <TouchableOpacity
@@ -160,9 +191,7 @@ const AdminHome = ({ navigation }) => {
                           >
                             {item.name}</Text>
                           <Text style={styles.time}>
-                              {isLive
-                                  ? 'Live'
-                                  : `${timeDisplayed} ${isInThePast ? 'ago' : 'away'}`}
+                          {eventStatus}
                           </Text>
                       </TouchableOpacity>
                   );
