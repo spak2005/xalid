@@ -6,7 +6,8 @@ import {
   View, 
   Alert, 
   SafeAreaView,
-  TouchableOpacity
+  TouchableOpacity,
+  Linking
 } from 'react-native';
 import { Camera, useCameraPermissions, CameraType, CameraView } from 'expo-camera';
 import { BarCodeScannerResult } from 'expo-barcode-scanner';
@@ -19,20 +20,50 @@ export default function CameraScreen({navigation}) {
   const [scanned, setScanned] = useState(false);
   const [permission, requestPermission] = useCameraPermissions();
 
+  const openAppSettings = () => {
+    Alert.alert(
+      'Camera Permission Required',
+      'Camera access is required to scan QR codes. Please enable camera access in the app settings.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Open Settings', onPress: () => Linking.openSettings() },
+      ],
+      { cancelable: true }
+    );
+  };
+
+
   if (!permission) {
     // Camera permissions are still loading.
     return <View />;
   }
 
+  // if (!permission.granted) {
+  //   // Camera permissions are not granted yet.
+  //   return (
+  //     <View style={styles.permissionContainer}>
+  //       <Text style={styles.message}>We need your permission to show the camera</Text>
+  //       <Button onPress={requestPermission} title="Grant Permission" />
+  //     </View>
+  //   );
+  // }
   if (!permission.granted) {
-    // Camera permissions are not granted yet.
     return (
       <View style={styles.permissionContainer}>
         <Text style={styles.message}>We need your permission to show the camera</Text>
-        <Button onPress={requestPermission} title="Grant Permission" />
+        <Button
+          onPress={async () => {
+            const { status } = await requestPermission();
+            if (status === 'denied') {
+              openAppSettings();
+            }
+          }}
+          title="Grant Permission"
+        />
       </View>
     );
   }
+
 
   const handleBarCodeScanned = async ({ data }) => {
     if (!scanned) {
