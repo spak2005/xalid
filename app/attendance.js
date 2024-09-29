@@ -19,7 +19,7 @@ const Attendance = ({ navigation, route }) => {
   const [attendance, setAttendance] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const { eventId, eventDate } = route.params;
+  const { eventId, eventDate, eventStatus } = route.params;
 
   useEffect(() => {
     let isMounted = true; // Flag to prevent state updates on unmounted component
@@ -122,6 +122,14 @@ const Attendance = ({ navigation, route }) => {
     );
   }
 
+  const displayQr = ()=>{
+  if(eventStatus === "Live"){
+    return (
+      <MaterialIcons name="qr-code-scanner" size={24} color="black" />
+    )
+  }
+}
+
   return (
     <View style={styles.container}>
       {/* Header Section */}
@@ -135,7 +143,7 @@ const Attendance = ({ navigation, route }) => {
             });
           }}
         >
-          <MaterialIcons name="qr-code-scanner" size={24} color="black" />
+          {displayQr()}
         </TouchableOpacity>
       </View>
 
@@ -171,10 +179,10 @@ const Attendance = ({ navigation, route }) => {
             statusIcon = <AntDesign name="checkcircle" size={24} color="green" />;
           } else if (timeDifference > 300000 && timeDifference <= 600000) {
             // Between 5 to 10 minutes late
-            statusIcon = <AntDesign name="closecircle" size={24} color="darkred" />;
+            statusIcon = <AntDesign name="minuscircle" size={24} color="orange" />;
           } else if (timeDifference > 600000) {
             // More than 10 minutes late
-            statusIcon = <AntDesign name="minuscircle" size={24} color="orange" />;
+            statusIcon = <AntDesign name="minuscircle" size={24} color="darkred" />;
           }
 
           return (
@@ -236,7 +244,7 @@ const styles = StyleSheet.create({
   },
   userHolder: {
     flexDirection: 'row',
-    marginBottom: 20,
+    marginBottom: 10,
     justifyContent: 'space-between',
     alignItems: 'center', // Vertically center the row content
     padding: 10,

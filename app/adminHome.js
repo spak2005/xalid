@@ -177,6 +177,7 @@ const AdminHome = ({ navigation }) => {
                               navigation.navigate('Attendance', {
                                   eventId: item.id,
                                   eventDate: eventDate,
+                                  eventStatus: eventStatus,
                               })
                           }
                           style={[
