@@ -1,4 +1,4 @@
-// src/screens/ProfileScreen.tsx
+// src/screens/ProfileScreen.js
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator, Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,6 +9,7 @@ import { FontAwesome } from '@expo/vector-icons';
 const ProfileScreen = ({ navigation }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     const getUserInfo = async () => {
@@ -68,6 +69,61 @@ const ProfileScreen = ({ navigation }) => {
     }
   };
 
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      'Confirm Deletion',
+      'Are you sure you want to delete your account? This action cannot be undone.',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        { text: 'Delete', onPress: () => performDeleteAccount() },
+      ],
+      { cancelable: false }
+    );
+  };
+
+  const performDeleteAccount = async () => {
+    try {
+      setDeleting(true); // Start deletion loading
+      const token = await AsyncStorage.getItem('@jwt_token');
+      if (!token) {
+        Alert.alert('Error', 'Authentication token not found.');
+        return;
+      }
+
+      const response = await axios.delete('https://xalid-e35c939cdbe5.herokuapp.com/api/auth/delete', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (response.status === 200) {
+        Alert.alert('Account Deleted', 'Your account has been deleted successfully.');
+        await AsyncStorage.removeItem('@jwt_token');
+        navigation.replace('LoginScreen');
+      } else {
+        Alert.alert('Error', response.data.error || 'Failed to delete account.');
+      }
+      navigation.replace('LoginScreen');
+    } catch (error) {
+      console.error('Delete Account Error:', error);
+      if (axios.isAxiosError(error)) {
+        if (error.response && error.response.data && error.response.data.error) {
+          Alert.alert('Error', error.response.data.error);
+        } else {
+          Alert.alert('Error', 'Failed to delete account.');
+        }
+      } else {
+        Alert.alert('Error', 'An unexpected error occurred.');
+      }
+    } finally {
+      setDeleting(false); // Stop deletion loading
+    }
+  };
+
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
@@ -75,6 +131,7 @@ const ProfileScreen = ({ navigation }) => {
       </View>
     );
   }
+
 
   return (
     <View style={styles.container}>
@@ -98,6 +155,18 @@ const ProfileScreen = ({ navigation }) => {
           <TouchableOpacity style={styles.logoutButton} onPress={handleSignOut}>
             <FontAwesome name="sign-out" size={20} color="#fff" style={styles.logoutIcon} />
             <Text style={styles.logoutText}>Logout</Text>
+          </TouchableOpacity>
+
+          {/* Delete Account Button */}
+          <TouchableOpacity onPress={handleDeleteAccount}>
+            {deleting ? (
+              <ActivityIndicator size="small" color="#fff" />
+            ) : (
+              <>
+                <FontAwesome name="trash" size={20} color="#fff" style={styles.deleteIcon} />
+                <Text style={styles.deleteText}>Delete Account</Text>
+              </>
+            )}
           </TouchableOpacity>
         </View>
       ) : (
@@ -156,6 +225,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 30,
     borderRadius: 8,
     alignItems: 'center',
+    marginBottom: 20, // Space between logout and delete buttons
   },
   logoutIcon: {
     marginRight: 10,
@@ -165,6 +235,22 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
   },
+  deleteButton: {
+    flexDirection: 'row',
+    backgroundColor: '#FF4136', // Red color for delete
+    paddingVertical: 15,
+    paddingHorizontal: 30,
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  deleteIcon: {
+    marginRight: 10,
+  },
+  deleteText: {
+    color: 'red',
+    fontWeight: 'bold',
+    fontSize: 17,
+  },
   errorText: {
     color: 'red',
     textAlign: 'center',
@@ -172,5 +258,4 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
 });
-
 export default ProfileScreen;
