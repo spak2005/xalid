@@ -6,7 +6,8 @@ import {
   View, 
   Alert, 
   SafeAreaView,
-  TouchableOpacity
+  TouchableOpacity,
+  Linking
 } from 'react-native';
 import { Camera, useCameraPermissions, CameraType, CameraView } from 'expo-camera';
 import { BarCodeScannerResult } from 'expo-barcode-scanner';
@@ -19,20 +20,41 @@ export default function CameraScreen({navigation}) {
   const [scanned, setScanned] = useState(false);
   const [permission, requestPermission] = useCameraPermissions();
 
+  const openAppSettings = () => {
+    Alert.alert(
+      'Camera Permission Required',
+      'Camera access is required to scan QR codes. Please enable camera access in the app settings.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Open Settings', onPress: () => Linking.openSettings() },
+      ],
+      { cancelable: true }
+    );
+  };
+
+
   if (!permission) {
     // Camera permissions are still loading.
     return <View />;
   }
 
   if (!permission.granted) {
-    // Camera permissions are not granted yet.
     return (
       <View style={styles.permissionContainer}>
         <Text style={styles.message}>We need your permission to show the camera</Text>
-        <Button onPress={requestPermission} title="Grant Permission" />
+        <Button
+          onPress={async () => {
+            const { status } = await requestPermission();
+            if (status === 'denied') {
+              openAppSettings();
+            }
+          }}
+          title="Grant Permission"
+        />
       </View>
     );
   }
+
 
   const handleBarCodeScanned = async ({ data }) => {
     if (!scanned) {
@@ -101,12 +123,20 @@ export default function CameraScreen({navigation}) {
         //type={"back"}
       >
               {/* Profile Icon */}
-      <TouchableOpacity
-        style={styles.profileIcon}
-        onPress={() => navigation.navigate('ProfileScreen')}
-      >
-        <FontAwesome name="user-circle-o" size={35} color="#fff" />
-      </TouchableOpacity>
+      <View style={{alignContent:'center', justifyContent:'center'}}>
+        <View style={{paddingVertical:12, paddingHorizontal:8, backgroundColor:'rgba(0,0,0,0.4)', borderRadius:10, alignSelf:'center', position: 'absolute', top:20}}>
+          <Text style={{color:'#fff', fontWeight:"500", opacity:1}}>Find a code to scan</Text>
+        </View>
+        <TouchableOpacity
+          style={styles.profileIcon}
+          onPress={() => navigation.navigate('ProfileScreen')}
+        >
+          <FontAwesome name="user-circle-o" size={35} color="#fff" />
+        </TouchableOpacity>
+      </View>
+      <View>
+
+      </View>
         {scanned && (
           <View style={styles.scanAgainContainer}>
             <Button title={'Tap to Scan Again'} onPress={() => setScanned(false)} />

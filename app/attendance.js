@@ -134,7 +134,9 @@ const Attendance = ({ navigation, route }) => {
     <View style={styles.container}>
       {/* Header Section */}
       <View style={styles.header}>
-        <Entypo name="dots-three-horizontal" size={24} color="black" />
+       <TouchableOpacity>
+        <Entypo name="dots-three-horizontal" size={24} color="black" />  
+       </TouchableOpacity>
         <Text style={styles.headerText}>Attendance</Text>
         <TouchableOpacity
           onPress={() => {
