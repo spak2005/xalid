@@ -38,15 +38,6 @@ export default function CameraScreen({navigation}) {
     return <View />;
   }
 
-  // if (!permission.granted) {
-  //   // Camera permissions are not granted yet.
-  //   return (
-  //     <View style={styles.permissionContainer}>
-  //       <Text style={styles.message}>We need your permission to show the camera</Text>
-  //       <Button onPress={requestPermission} title="Grant Permission" />
-  //     </View>
-  //   );
-  // }
   if (!permission.granted) {
     return (
       <View style={styles.permissionContainer}>
@@ -132,12 +123,20 @@ export default function CameraScreen({navigation}) {
         //type={"back"}
       >
               {/* Profile Icon */}
-      <TouchableOpacity
-        style={styles.profileIcon}
-        onPress={() => navigation.navigate('ProfileScreen')}
-      >
-        <FontAwesome name="user-circle-o" size={35} color="#fff" />
-      </TouchableOpacity>
+      <View style={{alignContent:'center', justifyContent:'center'}}>
+        <View style={{paddingVertical:12, paddingHorizontal:8, backgroundColor:'rgba(0,0,0,0.4)', borderRadius:10, alignSelf:'center', position: 'absolute', top:20}}>
+          <Text style={{color:'#fff', fontWeight:"500", opacity:1}}>Find a code to scan</Text>
+        </View>
+        <TouchableOpacity
+          style={styles.profileIcon}
+          onPress={() => navigation.navigate('ProfileScreen')}
+        >
+          <FontAwesome name="user-circle-o" size={35} color="#fff" />
+        </TouchableOpacity>
+      </View>
+      <View>
+
+      </View>
         {scanned && (
           <View style={styles.scanAgainContainer}>
             <Button title={'Tap to Scan Again'} onPress={() => setScanned(false)} />
