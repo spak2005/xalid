@@ -116,7 +116,7 @@ export default function CameraScreen({navigation}) {
           });
         }
       } catch (error) {
-        console.error('Check-in Error:', error);
+        //console.error('Check-in Error:', error);
   
         if (axios.isAxiosError(error)) {
           if (error.response && error.response.data && error.response.data.error) {
@@ -219,10 +219,10 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   overlayTextContainer: {
-    paddingVertical: 16, // Increased padding
-    paddingHorizontal: 12, // Increased padding
+    paddingVertical: 16, 
+    paddingHorizontal: 12, 
     backgroundColor: 'rgba(0,0,0,0.4)',
-    borderRadius: 14, // Increased border radius
+    borderRadius: 14, 
     alignSelf: 'center',
     position: 'absolute',
     top: 20,
