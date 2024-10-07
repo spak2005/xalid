@@ -191,9 +191,7 @@ const Attendance = ({ navigation, route }) => {
             <TouchableOpacity style={styles.userHolder}>
               <View style={styles.userInfo}>
                 <Image
-                  source={{
-                    uri: 'https://media.licdn.com/dms/image/v2/D5603AQGfhxWemGz6CQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1714452463712?e=1732752000&v=beta&t=nb2kSM7yR7hwKBDIs-UM0c3i2X-9wxEdueqjsB_wfRU',
-                  }}
+                  source={require("../assets/images/user.png")}
                   style={styles.userPicture}
                 />
                 <View style={styles.nameIdHolder}>
