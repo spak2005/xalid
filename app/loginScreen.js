@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+// LoginScreen.js
+import React, { useState, useContext } from 'react';
 import { 
   View, 
   Text, 
@@ -11,53 +12,17 @@ import {
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import axios from 'axios';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { jwtDecode } from 'jwt-decode';
-import { JWT_TOKEN_KEY } from './constants';
+import {jwtDecode} from 'jwt-decode';
+import { AuthContext } from './AuthContext';
 
 const LoginSchema = Yup.object().shape({
   email: Yup.string().email('Invalid email').required('Email is required'),
   password: Yup.string().min(6, 'Password is too short').required('Password is required'),
 });
 
-const LoginScreen = ({ navigation }) => {
+const LoginScreen = () => {
   const [loading, setLoading] = useState(false); // Manage loading state
-
-  // Function to verify token
-  const verifyToken = async () => {
-    try {
-      const token = await AsyncStorage.getItem('@jwt_token');
-      if (token !== null) {
-        const decoded = jwtDecode(token);
-        const currentTime = Date.now() / 1000; // in seconds
-        if (decoded.exp > currentTime) {
-          // Token is valid, navigate to HomeScreen
-          
-          if(decoded.role == 'admin'){
-            navigation.replace('AdminHome');
-          }
-          else if (decoded.role == 'student'){
-            console.log(decoded.role)
-            navigation.replace('CameraScreen');
-          }
-          else{
-            Alert.alert("Error", "Unknown user role.");
-          }
-          
-        } else {
-          // Token expired, remove it
-          await AsyncStorage.removeItem('@jwt_token');
-          console.log('Token expired');
-        }
-      }
-    } catch (e) {
-      console.error('Failed to verify the token', e);
-    }
-  };
-
-  useEffect(() => {
-    verifyToken();
-  }, []);
+  const { signIn } = useContext(AuthContext); // Access signIn from context
 
   const handleLogin = async (values) => {
     setLoading(true); // Start loading indicator
@@ -71,20 +36,15 @@ const LoginScreen = ({ navigation }) => {
           },
         }
       );
-  
+
       if (response.status === 200) {
         const { token } = response.data;
-        // Store token securely
-        await AsyncStorage.setItem(JWT_TOKEN_KEY, token);
-  
         // Decode the token to get user role
         const decoded = jwtDecode(token);
-  
-        // Navigate based on user role
-        if (decoded.role === 'admin') {
-          navigation.replace('AdminHome');
-        } else if (decoded.role === 'student') {
-          navigation.replace('CameraScreen');
+
+        // Sign in using AuthContext
+        if (decoded.role === 'admin' || decoded.role === 'student') {
+          signIn(token); // This will update the auth state and navigate accordingly
         } else {
           Alert.alert('Error', 'Unknown user role.');
         }
@@ -102,7 +62,6 @@ const LoginScreen = ({ navigation }) => {
       setLoading(false); // Stop loading indicator
     }
   };
-  
 
   return (
     <View style={styles.container}>
@@ -226,5 +185,3 @@ const styles = StyleSheet.create({
 });
 
 export default LoginScreen;
-
-

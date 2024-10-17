@@ -1,12 +1,14 @@
-// src/screens/ProfileScreen.js
-import React, { useEffect, useState } from 'react';
+// ProfileScreen.js
+import React, { useEffect, useState, useContext } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator, Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { jwtDecode } from 'jwt-decode';
+import {jwtDecode} from 'jwt-decode';
 import axios from 'axios';
 import { FontAwesome } from '@expo/vector-icons';
+import { AuthContext } from './AuthContext';
 
 const ProfileScreen = ({ navigation }) => {
+  const { authState, signOut } = useContext(AuthContext);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(false);
@@ -24,7 +26,7 @@ const ProfileScreen = ({ navigation }) => {
             // Token has expired
             await AsyncStorage.removeItem('@jwt_token');
             Alert.alert('Session Expired', 'Please log in again.');
-            navigation.replace('LoginScreen');
+            signOut(); // Use AuthContext's signOut
             return;
           }
 
@@ -39,35 +41,23 @@ const ProfileScreen = ({ navigation }) => {
             setUser(response.data.user);
           } else {
             Alert.alert('Error', 'Failed to fetch user data.');
-            navigation.replace('LoginScreen');
+            signOut(); // Use AuthContext's signOut
           }
         } else {
           // Token not found, redirect to Login
-          navigation.replace('LoginScreen');
+          signOut(); // Use AuthContext's signOut
         }
       } catch (error) {
         console.error('Error fetching user data:', error);
         Alert.alert('Error', 'Failed to fetch user data.');
-        navigation.replace('LoginScreen');
+        signOut(); // Use AuthContext's signOut
       } finally {
         setLoading(false);
       }
     };
 
-
     getUserInfo();
-  }, [navigation]);
-
-  const handleSignOut = async () => {
-    try {
-      await AsyncStorage.removeItem('@jwt_token');
-      Alert.alert('Signed Out', 'You have been signed out successfully.');
-      navigation.replace('LoginScreen');
-    } catch (error) {
-      console.error('Error signing out:', error);
-      Alert.alert('Error', 'Failed to sign out. Please try again.');
-    }
-  };
+  }, [signOut]);
 
   const handleDeleteAccount = () => {
     Alert.alert(
@@ -102,12 +92,10 @@ const ProfileScreen = ({ navigation }) => {
 
       if (response.status === 200) {
         Alert.alert('Account Deleted', 'Your account has been deleted successfully.');
-        await AsyncStorage.removeItem('@jwt_token');
-        navigation.replace('LoginScreen');
+        signOut(); // Use AuthContext's signOut
       } else {
         Alert.alert('Error', response.data.error || 'Failed to delete account.');
       }
-      navigation.replace('LoginScreen');
     } catch (error) {
       console.error('Delete Account Error:', error);
       if (axios.isAxiosError(error)) {
@@ -132,7 +120,6 @@ const ProfileScreen = ({ navigation }) => {
     );
   }
 
-
   return (
     <View style={styles.container}>
       {/* Profile Icon */}
@@ -152,13 +139,13 @@ const ProfileScreen = ({ navigation }) => {
           </View>
 
           {/* Logout Button */}
-          <TouchableOpacity style={styles.logoutButton} onPress={handleSignOut}>
+          <TouchableOpacity style={styles.logoutButton} onPress={signOut}>
             <FontAwesome name="sign-out" size={20} color="#fff" style={styles.logoutIcon} />
             <Text style={styles.logoutText}>Logout</Text>
           </TouchableOpacity>
 
           {/* Delete Account Button */}
-          <TouchableOpacity onPress={handleDeleteAccount}>
+          <TouchableOpacity style={styles.deleteButton} onPress={handleDeleteAccount} disabled={deleting}>
             {deleting ? (
               <ActivityIndicator size="small" color="#fff" />
             ) : (
@@ -247,7 +234,7 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   deleteText: {
-    color: 'red',
+    color: '#fff',
     fontWeight: 'bold',
     fontSize: 17,
   },
@@ -258,4 +245,5 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
 });
+
 export default ProfileScreen;

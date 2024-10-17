@@ -1,15 +1,17 @@
 import { StyleSheet, SafeAreaView } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
 import React from 'react';
-import { AuthNavigator } from './authNavigator';
+import RootNavigator from './RootNavigator';
+import { AuthProvider } from './AuthContext';
 import Toast from 'react-native-toast-message';
 
 const Index = () => {
   return (
-    <SafeAreaView style={styles.container}>
-        <AuthNavigator />
+    <AuthProvider>
+      <SafeAreaView style={styles.container}>
+        <RootNavigator />
         <Toast />
-    </SafeAreaView>
+      </SafeAreaView>
+    </AuthProvider>
   );
 };
 
