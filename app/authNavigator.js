@@ -3,13 +3,7 @@ import React from 'react';
 import LoginScreen from './loginScreen';
 import SignUpStep1 from './signUpStep1';
 import SignUpStep2 from './signUpStep2';
-// import CameraScreen from './CameraScreen';
-// import UpdateEventScreen from './UpdateEventScreen';
-// import AdminHome from "./adminHome";
-// import CreateEvent from "./createEvent";
-// import Attendance from "./attendance"
-// import ProfileScreen from './ProfileScreen';
-// import QrCodeDisplay from "./qrCodeDisplay"
+
 
 export function AuthNavigator() {
   const Stack = createNativeStackNavigator();

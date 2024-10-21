@@ -20,7 +20,7 @@ const LoginSchema = Yup.object().shape({
   password: Yup.string().min(6, 'Password is too short').required('Password is required'),
 });
 
-const LoginScreen = () => {
+const LoginScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(false); // Manage loading state
   const { signIn } = useContext(AuthContext); // Access signIn from context
 
