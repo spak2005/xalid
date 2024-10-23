@@ -79,7 +79,7 @@ const SignUpStep2 = ({ route, navigation }) => {
           { label: 'Graduate Student', value: 'grad' },
           { label: 'Staff', value: 'staff' },
         ]}
-        placeholder={{ label: 'Select your classification', value: null }}
+        placeholder={{ label: 'Select your classification', value: "" }}
         style={pickerSelectStyles}
       />
 
@@ -89,7 +89,7 @@ const SignUpStep2 = ({ route, navigation }) => {
           { label: 'Student', value: 'student' },
           { label: 'Admin', value: 'admin' },
         ]}
-        placeholder={{ label: 'Select your role', value: null }}
+        placeholder={{ label: 'Select your role', value: "" }}
         value={role}
         style={pickerSelectStyles}
       />

@@ -8,7 +8,7 @@ import {
   Image, 
   Alert, 
   ActivityIndicator 
-} from 'react-native';
+} from 'react-native';         
 import { useFocusEffect } from '@react-navigation/native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import axios from 'axios';
