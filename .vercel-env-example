@@ -1,0 +1,17 @@
+# This file lists all environment variables you need to set in Vercel
+# Do not upload this file to Vercel - it's just for reference
+
+# Supabase Configuration
+SUPABASE_URL=https://your-project-url.supabase.co
+SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+
+# JWT Secret for token signing (generate a new one for production)
+JWT_SECRET=your-jwt-secret
+JWT_SECRET_KEY=your-jwt-secret-key
+
+# QR Code Secret
+QR_SECRET_KEY=your-qr-secret-key
+
+# Application Settings
+PORT=8080 # Note: Vercel will override this with its own port 
