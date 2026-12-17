@@ -7,11 +7,15 @@ function authenticateToken(req, res, next) {
 
   if (!token) return res.sendStatus(401);
 
-  jwt.verify(token, process.env.JWT_SECRET_KEY, (err, user) => {
-    if (err) return res.sendStatus(403);
-    req.user = user;
+  jwt.verify(token, process.env.JWT_SECRET_KEY, (err, decoded) => {
+    if (err) {
+      console.error('Token verification error:', err);
+      return res.status(403).json({ error: 'Invalid token' });
+    }
+    console.log('Decoded Token:', decoded);
+    req.user = decoded; 
     next();
   });
-}
+};
 
 module.exports = authenticateToken;
