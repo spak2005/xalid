@@ -274,4 +274,4 @@ Register one `admin` and one `student`, create an event that starts now, open it
 
 ## Credits
 
-Built by [Israel Ogbonna](https://github.com/spak2005) and [Joshua Umoru](https://github.com/duke-pyrex). Joshua wrote most of the API; the app was a joint effort.
+Built by [Israel Ogbonna](https://github.com/spak2005) and [Joshua Umoru](https://github.com/duke-pyrex).
