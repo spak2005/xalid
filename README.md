@@ -22,7 +22,6 @@ A screenshot sent to a friend in the group chat has expired before they can use 
 [API](#api) ·
 [Getting started](#getting-started) ·
 [Configuration](#configuration) ·
-[Branches](#branches) ·
 [Design notes](#design-notes)
 
 </div>
@@ -120,26 +119,30 @@ sequenceDiagram
 | Auth | bcrypt (10 rounds) password hashes, JWT (`jsonwebtoken`, 1 h expiry), role claim checked per route |
 | QR | Node `crypto` HMAC-SHA256, `qrcode` renders a data-URL PNG on the server |
 | Data | Supabase Postgres through `@supabase/supabase-js` with the service-role key (server side only) |
-| Hosting | Heroku (`Procfile`), later Vercel (`vercel.json` on the v2 branch) |
+| Hosting | Heroku (`Procfile`), later Vercel (`vercel.json`) |
 
 ## Project layout
 
 ```
-src/
+src/                          Express API
 ├── server.js                 boot, crash on unhandled rejections
 ├── app.js                    middleware and route mounting
 ├── supabaseClient.js         service-role Supabase client
 ├── middlewares/
 │   └── authMiddleware.js     Bearer JWT → req.user { userId, role }
-├── routes/                   auth, events, qr, attendance (+ user on v2)
+├── routes/                   auth, events, qr, attendance, user
 └── controllers/
     ├── authController.js     register (bcrypt), login (JWT)
     ├── eventController.js    CRUD, admin-only writes
     ├── qrController.js       sign the 5 s window, verify scans
     └── attendanceController.js
+mobile/                       Expo app
+├── app/                      screens, navigators, AuthContext
+├── assets/                   icon, splash, images
+└── app.json, eas.json        Expo and EAS build config
 ```
 
-The Expo app is on the [`mainUI/wip/xalid`](../../tree/mainUI/wip/xalid) branch: `app/` holds the screens (`loginScreen`, `signUpStep1/2`, `adminHome`, `createEvent`, `UpdateEventScreen`, `qrCodeDisplay`, `CameraScreen`, `attendance`, `ProfileScreen`), with `AuthContext.js` for the session and `RootNavigator` / `AdminNavigator` / `StudentNavigator` for the role split.
+In `mobile/`, `app/` holds the screens (`loginScreen`, `signUpStep1/2`, `adminHome`, `createEvent`, `UpdateEventScreen`, `qrCodeDisplay`, `CameraScreen`, `attendance`, `ProfileScreen`), with `AuthContext.js` for the session and `RootNavigator` / `AdminNavigator` / `StudentNavigator` for the role split.
 
 ## API
 
@@ -159,8 +162,6 @@ All routes except register and login need `Authorization: Bearer <jwt>`.
 | `GET` | `/api/qr/:eventId` | admin | `{ qrImage }` (data URL) for the current 5 s window |
 | `POST` | `/api/qr/verify` | signed in | `{ eventId, timestamp, token }` → records attendance |
 | `GET` | `/api/attendance/:eventId` | admin | attendees with name, email, school ID, check-in time |
-
-`master` has the first version of the API (auth, create/list events, QR, `/api/attendance/checkin`). The full table above is the [`xalid-finalise-server`](../../tree/xalid-finalise-server) branch the app talks to.
 
 ## Getting started
 
@@ -205,7 +206,6 @@ Needs Node 20.
 ```bash
 git clone https://github.com/spak2005/xalid.git
 cd xalid
-git switch xalid-finalise-server   # the version the app uses; master is v1
 npm install
 ```
 
@@ -227,12 +227,12 @@ curl localhost:3000 # → Server is running!
 ### 3. App
 
 ```bash
-git switch mainUI/wip/xalid
+cd mobile
 npm install
 npx expo start     # scan with Expo Go, or press a / i for an emulator
 ```
 
-The API base URL is hardcoded to the old Heroku deployment in the screens under `app/`. Point it at your machine's LAN address (for example `http://192.168.1.20:3000`) so a phone on the same Wi-Fi can reach it:
+The API base URL is hardcoded to the old Heroku deployment in the screens under `mobile/app/`. Point it at your machine's LAN address (for example `http://192.168.1.20:3000`) so a phone on the same Wi-Fi can reach it:
 
 ```bash
 grep -rl "xalid-e35c939cdbe5.herokuapp.com" app | xargs sed -i '' "s#https://xalid-e35c939cdbe5.herokuapp.com#http://<your-lan-ip>:3000#g"
@@ -249,15 +249,6 @@ Register one `admin` and one `student`, create an event that starts now, open it
 | `JWT_SECRET_KEY` | Signs session tokens (1 h expiry) |
 | `QR_SECRET_KEY` | Signs QR windows. Rotating it invalidates every code on screen at once. |
 | `PORT` | Listen port, default `3000` |
-
-## Branches
-
-| Branch | What's there |
-|---|---|
-| `master` | API v1, first merge |
-| [`xalid-finalise-server`](../../tree/xalid-finalise-server) | API v2: verify endpoint, event duration window, update/delete, attendance list, profile, Vercel config |
-| [`mainUI/wip/xalid`](../../tree/mainUI/wip/xalid) | The Expo app shown above |
-| [`cam/wip/xalid`](../../tree/cam/wip/xalid) | Camera and QR scanner prototype, iOS and Android |
 
 ## Design notes
 
